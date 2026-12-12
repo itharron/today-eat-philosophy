@@ -1,0 +1,194 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f6f0e4;
+  --color-paper-deep: #ece1cd;
+  --color-paper-warm: #f0e6d3;
+  --color-ink: #1b1917;
+  --color-ink-soft: #6b6359;
+  --color-ink-faint: #9c9387;
+  --color-chili: #b23a2c;
+  --color-chili-soft: #d9a49c;
+  --color-leaf: #4e7350;
+  --color-brass: #b08a3e;
+
+  --font-serif-cn: 'Songti SC', 'Noto Serif CJK SC', 'Source Han Serif SC', STSong, SimSun, serif;
+  --font-sans-cn: 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans CJK SC', system-ui,
+    sans-serif;
+}
+
+@layer base {
+  html,
+  body,
+  #app {
+    min-height: 100%;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans-cn);
+    font-synthesis-weight: none;
+    -webkit-text-size-adjust: 100%;
+    -webkit-font-smoothing: antialiased;
+    overscroll-behavior-y: none;
+  }
+
+  button {
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  ::selection {
+    background: var(--color-chili);
+    color: var(--color-paper);
+  }
+}
+
+@layer components {
+  .paper-bg {
+    background-image:
+      radial-gradient(circle at 12% 8%, rgba(176, 138, 62, 0.12), transparent 42%),
+      radial-gradient(circle at 88% 4%, rgba(178, 58, 44, 0.09), transparent 38%),
+      radial-gradient(circle at 50% 100%, rgba(78, 115, 80, 0.08), transparent 46%);
+  }
+
+  .hairline {
+    border-color: rgba(27, 25, 23, 0.14);
+  }
+
+  .sheet {
+    background-color: #fbf6ec;
+    box-shadow:
+      0 1px 0 rgba(27, 25, 23, 0.06),
+      0 18px 40px -28px rgba(27, 25, 23, 0.5);
+  }
+
+  .card-option {
+    background: #fbf6ec;
+    border: 1px solid rgba(27, 25, 23, 0.16);
+    transition:
+      transform 0.18s ease,
+      border-color 0.18s ease,
+      background-color 0.18s ease;
+  }
+
+  .card-option:active {
+    transform: scale(0.985);
+    border-color: var(--color-ink);
+  }
+
+  .stamp {
+    border: 2px solid currentColor;
+    border-radius: 999px;
+    transform: rotate(-8deg);
+  }
+
+  .dotted-rule {
+    border-top: 1px dashed rgba(27, 25, 23, 0.22);
+  }
+
+  .safe-bottom {
+    padding-bottom: calc(1rem + env(safe-area-inset-bottom));
+  }
+
+  .tabnum {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.anim-rise {
+  animation: rise 0.5s cubic-bezier(0.2, 0.7, 0.3, 1) both;
+}
+.anim-fade {
+  animation: fade 0.6s ease both;
+}
+.anim-stamp {
+  animation: stamp 0.5s cubic-bezier(0.2, 1.2, 0.3, 1) both;
+}
+.anim-breathe {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes stamp {
+  0% {
+    opacity: 0;
+    transform: rotate(-18deg) scale(1.5);
+  }
+  60% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(0.96);
+  }
+  100% {
+    opacity: 1;
+    transform: rotate(-8deg) scale(1);
+  }
+}
+
+@keyframes breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+    transform: scale(0.98);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.02);
+  }
+}
+
+@keyframes dotPulse {
+  0%,
+  100% {
+    opacity: 0.25;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.screen-enter-active,
+.screen-leave-active {
+  transition:
+    opacity 0.28s ease,
+    transform 0.28s ease;
+}
+.screen-enter-from {
+  opacity: 0;
+  transform: translateY(10px);
+}
+.screen-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}

@@ -1,0 +1,1269 @@
+[
+  {
+    "id": "chongqing-hotpot",
+    "name": "重庆九宫格火锅",
+    "emoji": "🌶️",
+    "x": -0.98,
+    "price": 118,
+    "kcal": 1200,
+    "min": 90,
+    "flavor": "牛油麻辣",
+    "mood": [
+      "痛快",
+      "治愈",
+      "沸腾"
+    ],
+    "line": "锅底会替你说话，你只需要涮。"
+  },
+  {
+    "id": "chaoshan-beefpot",
+    "name": "潮汕牛肉火锅",
+    "emoji": "🐂",
+    "x": -0.86,
+    "price": 128,
+    "kcal": 780,
+    "min": 80,
+    "flavor": "清汤鲜甜",
+    "mood": [
+      "体面",
+      "治愈",
+      "认真"
+    ],
+    "line": "把八秒的耐心，全部用在牛肉上。"
+  },
+  {
+    "id": "coconut-chicken",
+    "name": "椰子鸡火锅",
+    "emoji": "🥥",
+    "x": -0.78,
+    "price": 108,
+    "kcal": 650,
+    "min": 75,
+    "flavor": "清甜椰香",
+    "mood": [
+      "温柔",
+      "治愈"
+    ],
+    "line": "不辣，但足够把人从地上捞起来。"
+  },
+  {
+    "id": "yunnan-mushroom",
+    "name": "云南野生菌火锅",
+    "emoji": "🍄",
+    "x": -0.84,
+    "price": 138,
+    "kcal": 600,
+    "min": 85,
+    "flavor": "菌香浓鲜",
+    "mood": [
+      "隆重",
+      "治愈",
+      "冒险"
+    ],
+    "line": "先煮二十分钟，顺便把心事也煮软。"
+  },
+  {
+    "id": "mala-mix",
+    "name": "麻辣拌一大份",
+    "emoji": "🥣",
+    "x": -0.72,
+    "price": 30,
+    "kcal": 750,
+    "min": 15,
+    "flavor": "麻辣蒜香",
+    "mood": [
+      "痛快",
+      "凑合",
+      "上瘾"
+    ],
+    "line": "没有汤，但每一口都在冒火。"
+  },
+  {
+    "id": "crayfish",
+    "name": "小龙虾三斤",
+    "emoji": "🦞",
+    "x": -0.92,
+    "price": 128,
+    "kcal": 900,
+    "min": 70,
+    "flavor": "十三香麻辣",
+    "mood": [
+      "庆祝",
+      "痛快",
+      "社交"
+    ],
+    "line": "戴手套的人，暂时不用处理情绪。"
+  },
+  {
+    "id": "bbq-skewers",
+    "name": "烧烤摊三十串",
+    "emoji": "🍢",
+    "x": -0.9,
+    "price": 88,
+    "kcal": 1000,
+    "min": 60,
+    "flavor": "孜然炭火",
+    "mood": [
+      "痛快",
+      "夜",
+      "社交"
+    ],
+    "line": "炭火一响，白天的事就翻篇了。"
+  },
+  {
+    "id": "army-stew",
+    "name": "部队锅",
+    "emoji": "🍲",
+    "x": -0.76,
+    "price": 78,
+    "kcal": 850,
+    "min": 50,
+    "flavor": "辣酱芝士",
+    "mood": [
+      "热闹",
+      "治愈"
+    ],
+    "line": "把所有食材和情绪一起丢进去。"
+  },
+  {
+    "id": "suancai-fish",
+    "name": "酸菜鱼（大盆）",
+    "emoji": "🐟",
+    "x": -0.7,
+    "price": 88,
+    "kcal": 760,
+    "min": 55,
+    "flavor": "酸辣",
+    "mood": [
+      "痛快",
+      "开胃"
+    ],
+    "line": "酸是委屈，辣是反击。"
+  },
+  {
+    "id": "maocai",
+    "name": "冒菜一大盆",
+    "emoji": "🥘",
+    "x": -0.68,
+    "price": 42,
+    "kcal": 820,
+    "min": 25,
+    "flavor": "麻辣",
+    "mood": [
+      "痛快",
+      "凑合"
+    ],
+    "line": "一个人的火锅，也是火锅。"
+  },
+  {
+    "id": "korean-fried-chicken",
+    "name": "韩式炸鸡配啤酒",
+    "emoji": "🍗",
+    "x": -0.86,
+    "price": 89,
+    "kcal": 1100,
+    "min": 45,
+    "flavor": "甜辣酥脆",
+    "mood": [
+      "痛快",
+      "堕落",
+      "夜"
+    ],
+    "line": "脆壳咬开的那声，是今天唯一的公道。"
+  },
+  {
+    "id": "iron-pot-goose",
+    "name": "铁锅炖大鹅",
+    "emoji": "🪿",
+    "x": -0.82,
+    "price": 138,
+    "kcal": 1300,
+    "min": 100,
+    "flavor": "酱香浓咸",
+    "mood": [
+      "隆重",
+      "取暖",
+      "东北"
+    ],
+    "line": "等它炖好的那一小时，谁也不许提工作。"
+  },
+  {
+    "id": "chuanchuan",
+    "name": "串串香",
+    "emoji": "🍡",
+    "x": -0.8,
+    "price": 68,
+    "kcal": 850,
+    "min": 70,
+    "flavor": "红油麻辣",
+    "mood": [
+      "痛快",
+      "社交"
+    ],
+    "line": "签子数得清，委屈数不清。"
+  },
+  {
+    "id": "mala-xiangguo",
+    "name": "麻辣香锅（多加肉）",
+    "emoji": "🔥",
+    "x": -0.74,
+    "price": 62,
+    "kcal": 950,
+    "min": 30,
+    "flavor": "干香麻辣",
+    "mood": [
+      "痛快",
+      "补偿"
+    ],
+    "line": "没有汤水，全是立场。"
+  },
+  {
+    "id": "lamb-spine",
+    "name": "羊蝎子锅",
+    "emoji": "🍖",
+    "x": -0.8,
+    "price": 118,
+    "kcal": 900,
+    "min": 90,
+    "flavor": "浓香微辣",
+    "mood": [
+      "取暖",
+      "痛快"
+    ],
+    "line": "啃骨头的时候，人是没有心思难过的。"
+  },
+  {
+    "id": "pork-tripe-chicken",
+    "name": "猪肚鸡",
+    "emoji": "🍜",
+    "x": -0.68,
+    "price": 98,
+    "kcal": 700,
+    "min": 80,
+    "flavor": "胡椒浓汤",
+    "mood": [
+      "温柔",
+      "治愈"
+    ],
+    "line": "胡椒一上头，鼻子通了，人也通了。"
+  },
+  {
+    "id": "self-heating-pot",
+    "name": "自热小火锅",
+    "emoji": "🥡",
+    "x": -0.58,
+    "price": 26,
+    "kcal": 620,
+    "min": 15,
+    "flavor": "速食麻辣",
+    "mood": [
+      "凑合",
+      "孤独",
+      "治愈"
+    ],
+    "line": "撕开包装的那一刻，你至少做了个决定。"
+  },
+  {
+    "id": "wonton-red-oil",
+    "name": "红油抄手",
+    "emoji": "🥟",
+    "x": -0.54,
+    "price": 22,
+    "kcal": 520,
+    "min": 15,
+    "flavor": "红油微甜",
+    "mood": [
+      "治愈",
+      "怀念"
+    ],
+    "line": "一口一个，眼泪可以是辣的。"
+  },
+  {
+    "id": "luosifen",
+    "name": "螺蛳粉（加腐竹加蛋）",
+    "emoji": "🍲",
+    "x": -0.64,
+    "price": 28,
+    "kcal": 700,
+    "min": 20,
+    "flavor": "酸笋酸辣",
+    "mood": [
+      "上瘾",
+      "痛快",
+      "独处"
+    ],
+    "line": "它够难闻，所以你不用解释自己今天多糟。"
+  },
+  {
+    "id": "chongqing-noodles",
+    "name": "重庆小面（干馏）",
+    "emoji": "🍜",
+    "x": -0.48,
+    "price": 16,
+    "kcal": 600,
+    "min": 15,
+    "flavor": "麻辣咸香",
+    "mood": [
+      "痛快",
+      "凑合"
+    ],
+    "line": "二两小面，足以支撑一个下午。"
+  },
+  {
+    "id": "jianbing",
+    "name": "煎饼果子（加两个蛋）",
+    "emoji": "🌯",
+    "x": -0.4,
+    "price": 12,
+    "kcal": 520,
+    "min": 10,
+    "flavor": "酱香酥脆",
+    "mood": [
+      "街头",
+      "快速",
+      "治愈"
+    ],
+    "line": "加两个蛋，是今天唯一舍得的部分。"
+  },
+  {
+    "id": "braised-platter",
+    "name": "卤味拼盘",
+    "emoji": "🍗",
+    "x": -0.58,
+    "price": 45,
+    "kcal": 650,
+    "min": 10,
+    "flavor": "卤香咸鲜",
+    "mood": [
+      "下酒",
+      "凑合"
+    ],
+    "line": "切一盘，配任何心情都成立。"
+  },
+  {
+    "id": "teppanyaki-squid",
+    "name": "铁板鱿鱼",
+    "emoji": "🦑",
+    "x": -0.52,
+    "price": 25,
+    "kcal": 450,
+    "min": 20,
+    "flavor": "孜然酱香",
+    "mood": [
+      "街头",
+      "痛快"
+    ],
+    "line": "滋啦一声，比任何安慰都直接。"
+  },
+  {
+    "id": "pizza-12",
+    "name": "十二寸披萨",
+    "emoji": "🍕",
+    "x": -0.54,
+    "price": 88,
+    "kcal": 1400,
+    "min": 40,
+    "flavor": "芝士咸香",
+    "mood": [
+      "堕落",
+      "庆祝",
+      "社交"
+    ],
+    "line": "拉丝的长度，约等于你对生活的耐心。"
+  },
+  {
+    "id": "chicken-bucket",
+    "name": "炸鸡桶（双人份，你一个人吃）",
+    "emoji": "🪣",
+    "x": -0.7,
+    "price": 79,
+    "kcal": 1500,
+    "min": 35,
+    "flavor": "咸脆",
+    "mood": [
+      "堕落",
+      "痛快",
+      "孤独"
+    ],
+    "line": "双人份是给两个人写的，但你今天不需要别人。"
+  },
+  {
+    "id": "double-burger",
+    "name": "双层芝士汉堡套餐",
+    "emoji": "🍔",
+    "x": -0.5,
+    "price": 42,
+    "kcal": 950,
+    "min": 15,
+    "flavor": "咸香芝士",
+    "mood": [
+      "堕落",
+      "快速"
+    ],
+    "line": "两片肉夹住的不只是芝士，还有你的情绪。"
+  },
+  {
+    "id": "cheese-hotdog",
+    "name": "芝士热狗",
+    "emoji": "🌭",
+    "x": -0.44,
+    "price": 18,
+    "kcal": 500,
+    "min": 10,
+    "flavor": "咸甜",
+    "mood": [
+      "快速",
+      "凑合"
+    ],
+    "line": "能拉丝的都不算坏消息。"
+  },
+  {
+    "id": "crab-noodles",
+    "name": "蟹黄拌面",
+    "emoji": "🦀",
+    "x": -0.28,
+    "price": 58,
+    "kcal": 700,
+    "min": 20,
+    "flavor": "蟹香浓鲜",
+    "mood": [
+      "体面",
+      "自赏"
+    ],
+    "line": "花的钱不多不少，刚好够体面。"
+  },
+  {
+    "id": "soup-dumpling",
+    "name": "蟹粉小笼",
+    "emoji": "🥟",
+    "x": -0.26,
+    "price": 48,
+    "kcal": 480,
+    "min": 25,
+    "flavor": "鲜甜汤汁",
+    "mood": [
+      "体面",
+      "温柔"
+    ],
+    "line": "先开窗，后喝汤，最后再谈人生。"
+  },
+  {
+    "id": "shengjian",
+    "name": "生煎包",
+    "emoji": "🥟",
+    "x": -0.32,
+    "price": 18,
+    "kcal": 520,
+    "min": 15,
+    "flavor": "焦香肉汁",
+    "mood": [
+      "治愈",
+      "街头"
+    ],
+    "line": "底部焦脆的那一层，是生活偶尔的仁慈。"
+  },
+  {
+    "id": "guotie",
+    "name": "锅贴",
+    "emoji": "🥟",
+    "x": -0.3,
+    "price": 18,
+    "kcal": 500,
+    "min": 15,
+    "flavor": "焦香咸鲜",
+    "mood": [
+      "治愈",
+      "凑合"
+    ],
+    "line": "一排排躺好，像终于愿意休息的你。"
+  },
+  {
+    "id": "beef-rice-noodle",
+    "name": "牛肉米粉",
+    "emoji": "🍜",
+    "x": -0.3,
+    "price": 22,
+    "kcal": 550,
+    "min": 15,
+    "flavor": "鲜辣汤",
+    "mood": [
+      "治愈",
+      "快速"
+    ],
+    "line": "汤喝完，事就想通了一半。"
+  },
+  {
+    "id": "lamb-soup",
+    "name": "羊肉汤配饼",
+    "emoji": "🥣",
+    "x": -0.34,
+    "price": 35,
+    "kcal": 700,
+    "min": 40,
+    "flavor": "清鲜羊汤",
+    "mood": [
+      "取暖",
+      "治愈"
+    ],
+    "line": "天冷的时候，热汤比道理有用。"
+  },
+  {
+    "id": "congee-youtiao",
+    "name": "皮蛋瘦肉粥配油条",
+    "emoji": "🥣",
+    "x": -0.24,
+    "price": 15,
+    "kcal": 420,
+    "min": 15,
+    "flavor": "咸鲜温润",
+    "mood": [
+      "温柔",
+      "养胃"
+    ],
+    "line": "给胃一个台阶，也给自己一个。"
+  },
+  {
+    "id": "wonton-soup",
+    "name": "鸡汤馄饨",
+    "emoji": "🍲",
+    "x": -0.28,
+    "price": 18,
+    "kcal": 400,
+    "min": 15,
+    "flavor": "清鲜鸡汤",
+    "mood": [
+      "温柔",
+      "治愈"
+    ],
+    "line": "小口小口地，把今天咽下去。"
+  },
+  {
+    "id": "tomato-beef-rice",
+    "name": "番茄牛腩饭",
+    "emoji": "🍛",
+    "x": -0.2,
+    "price": 32,
+    "kcal": 650,
+    "min": 25,
+    "flavor": "酸甜浓郁",
+    "mood": [
+      "治愈",
+      "家常"
+    ],
+    "line": "番茄炖到化开，像有些事终于过去了。"
+  },
+  {
+    "id": "japanese-curry",
+    "name": "日式咖喱饭",
+    "emoji": "🍛",
+    "x": -0.22,
+    "price": 42,
+    "kcal": 750,
+    "min": 25,
+    "flavor": "微甜咖喱",
+    "mood": [
+      "安稳",
+      "治愈"
+    ],
+    "line": "不刺激，但稳稳地把你接住。"
+  },
+  {
+    "id": "unagi",
+    "name": "鳗鱼饭",
+    "emoji": "🍱",
+    "x": -0.12,
+    "price": 78,
+    "kcal": 800,
+    "min": 30,
+    "flavor": "甜咸酱香",
+    "mood": [
+      "体面",
+      "犒赏"
+    ],
+    "line": "贵一点，是为了证明今天值得。"
+  },
+  {
+    "id": "tonkotsu",
+    "name": "豚骨拉面",
+    "emoji": "🍜",
+    "x": -0.16,
+    "price": 48,
+    "kcal": 800,
+    "min": 25,
+    "flavor": "浓厚豚骨",
+    "mood": [
+      "治愈",
+      "专注"
+    ],
+    "line": "吸面的声音，是允许自己失礼的声音。"
+  },
+  {
+    "id": "tempura-udon",
+    "name": "天妇罗乌冬",
+    "emoji": "🍤",
+    "x": -0.1,
+    "price": 42,
+    "kcal": 620,
+    "min": 20,
+    "flavor": "清鲜",
+    "mood": [
+      "安稳",
+      "温柔"
+    ],
+    "line": "汤是清的，天妇罗是脆的，心情可以居中。"
+  },
+  {
+    "id": "sushi-12",
+    "name": "寿司拼盘（十二贯）",
+    "emoji": "🍣",
+    "x": -0.04,
+    "price": 68,
+    "kcal": 520,
+    "min": 20,
+    "flavor": "鲜",
+    "mood": [
+      "体面",
+      "清醒"
+    ],
+    "line": "十二个小决定，每一个都不后悔。"
+  },
+  {
+    "id": "salmon-don",
+    "name": "三文鱼刺身饭",
+    "emoji": "🍣",
+    "x": -0.06,
+    "price": 78,
+    "kcal": 480,
+    "min": 15,
+    "flavor": "鲜甜",
+    "mood": [
+      "体面",
+      "清醒"
+    ],
+    "line": "不加热，不解释，不回头。"
+  },
+  {
+    "id": "tom-yum",
+    "name": "泰式冬阴功汤",
+    "emoji": "🍤",
+    "x": -0.02,
+    "price": 58,
+    "kcal": 450,
+    "min": 25,
+    "flavor": "酸辣香茅",
+    "mood": [
+      "醒神",
+      "开胃"
+    ],
+    "line": "酸得很有礼貌，辣得很有分寸。"
+  },
+  {
+    "id": "pho",
+    "name": "越南河粉",
+    "emoji": "🍜",
+    "x": -0.08,
+    "price": 38,
+    "kcal": 480,
+    "min": 20,
+    "flavor": "清鲜香草",
+    "mood": [
+      "轻盈",
+      "安稳"
+    ],
+    "line": "加一撮香草，假装生活还有余地。"
+  },
+  {
+    "id": "hainanese-chicken",
+    "name": "海南鸡饭",
+    "emoji": "🍗",
+    "x": -0.14,
+    "price": 35,
+    "kcal": 620,
+    "min": 20,
+    "flavor": "姜蓉清香",
+    "mood": [
+      "安稳",
+      "体面"
+    ],
+    "line": "鸡油饭是温柔，姜蓉是底线。"
+  },
+  {
+    "id": "clear-malatang",
+    "name": "麻辣烫（清汤、不要油碟）",
+    "emoji": "🥣",
+    "x": 0,
+    "price": 30,
+    "kcal": 550,
+    "min": 20,
+    "flavor": "清汤微辣",
+    "mood": [
+      "折中",
+      "体面"
+    ],
+    "line": "形式还在，代价减半。这就是成年人的火锅。",
+    "compromise": true
+  },
+  {
+    "id": "oden",
+    "name": "关东煮（不喝汤）",
+    "emoji": "🍢",
+    "x": 0.08,
+    "price": 22,
+    "kcal": 350,
+    "min": 10,
+    "flavor": "清淡鲜",
+    "mood": [
+      "折中",
+      "温柔"
+    ],
+    "line": "热气是真的，负担是假的。",
+    "compromise": true
+  },
+  {
+    "id": "tomato-pot",
+    "name": "番茄锅底小火锅",
+    "emoji": "🍅",
+    "x": 0.04,
+    "price": 68,
+    "kcal": 600,
+    "min": 60,
+    "flavor": "番茄酸甜",
+    "mood": [
+      "折中",
+      "治愈"
+    ],
+    "line": "还是火锅，只是不再跟自己较劲。",
+    "compromise": true
+  },
+  {
+    "id": "clear-skewers",
+    "name": "清汤串串",
+    "emoji": "🍢",
+    "x": 0.02,
+    "price": 55,
+    "kcal": 500,
+    "min": 60,
+    "flavor": "清汤香辣",
+    "mood": [
+      "折中",
+      "社交"
+    ],
+    "line": "签子照数，油不照算。",
+    "compromise": true
+  },
+  {
+    "id": "yuanyang-pot",
+    "name": "鸳鸯锅（我只吃清汤这边）",
+    "emoji": "🥘",
+    "x": 0,
+    "price": 98,
+    "kcal": 800,
+    "min": 80,
+    "flavor": "双拼",
+    "mood": [
+      "折中",
+      "社交",
+      "嘴硬"
+    ],
+    "line": "人生就是鸳鸯锅，你总要选一边下筷子。",
+    "compromise": true
+  },
+  {
+    "id": "sour-soup-beef",
+    "name": "酸汤肥牛（微辣）",
+    "emoji": "🍲",
+    "x": 0.06,
+    "price": 48,
+    "kcal": 650,
+    "min": 30,
+    "flavor": "酸汤微辣",
+    "mood": [
+      "折中",
+      "开胃"
+    ],
+    "line": "有汤有肉，但没有那种要负责的辣。",
+    "compromise": true
+  },
+  {
+    "id": "tomato-fish",
+    "name": "番茄龙利鱼",
+    "emoji": "🐟",
+    "x": 0.14,
+    "price": 45,
+    "kcal": 420,
+    "min": 25,
+    "flavor": "酸甜清淡",
+    "mood": [
+      "折中",
+      "温柔"
+    ],
+    "line": "假装在吃火锅，实际在照顾自己。",
+    "compromise": true
+  },
+  {
+    "id": "lotus-chicken-rice",
+    "name": "荷叶蒸鸡饭",
+    "emoji": "🍚",
+    "x": 0.2,
+    "price": 32,
+    "kcal": 480,
+    "min": 30,
+    "flavor": "清香咸鲜",
+    "mood": [
+      "折中",
+      "安稳"
+    ],
+    "line": "蒸出来的东西，脾气都不会太大。"
+  },
+  {
+    "id": "chicken-cold-noodles",
+    "name": "鸡丝凉面",
+    "emoji": "🍝",
+    "x": 0.22,
+    "price": 18,
+    "kcal": 420,
+    "min": 15,
+    "flavor": "麻酱微酸",
+    "mood": [
+      "折中",
+      "开胃"
+    ],
+    "line": "凉是态度，鸡丝是营养，麻酱是妥协。"
+  },
+  {
+    "id": "mushroom-chicken-rice",
+    "name": "香菇滑鸡饭",
+    "emoji": "🍚",
+    "x": 0.16,
+    "price": 28,
+    "kcal": 520,
+    "min": 25,
+    "flavor": "咸鲜",
+    "mood": [
+      "家常",
+      "安稳"
+    ],
+    "line": "不惊艳，但从不背叛你。"
+  },
+  {
+    "id": "chazuke",
+    "name": "日式茶泡饭",
+    "emoji": "🍵",
+    "x": 0.26,
+    "price": 26,
+    "kcal": 320,
+    "min": 10,
+    "flavor": "清淡茶香",
+    "mood": [
+      "清淡",
+      "清醒"
+    ],
+    "line": "把一天泡软，再慢慢吃掉。"
+  },
+  {
+    "id": "miso-onigiri",
+    "name": "味增汤配饭团",
+    "emoji": "🍙",
+    "x": 0.3,
+    "price": 18,
+    "kcal": 350,
+    "min": 8,
+    "flavor": "咸鲜",
+    "mood": [
+      "简单",
+      "凑合"
+    ],
+    "line": "最低限度的体面，也是体面。"
+  },
+  {
+    "id": "soba",
+    "name": "荞麦冷面",
+    "emoji": "🍜",
+    "x": 0.42,
+    "price": 28,
+    "kcal": 380,
+    "min": 12,
+    "flavor": "清爽酱汁",
+    "mood": [
+      "清醒",
+      "轻盈"
+    ],
+    "line": "吸溜完这一碗，脑子会重新上线。"
+  },
+  {
+    "id": "steamed-fish-rice",
+    "name": "清蒸鲈鱼配米饭",
+    "emoji": "🐟",
+    "x": 0.3,
+    "price": 45,
+    "kcal": 520,
+    "min": 30,
+    "flavor": "清鲜",
+    "mood": [
+      "清醒",
+      "体面"
+    ],
+    "line": "蒸鱼豉油一浇，日子突然有了秩序。"
+  },
+  {
+    "id": "white-chicken",
+    "name": "白切鸡（去皮）",
+    "emoji": "🐔",
+    "x": 0.24,
+    "price": 38,
+    "kcal": 400,
+    "min": 25,
+    "flavor": "原味鲜",
+    "mood": [
+      "克制",
+      "体面"
+    ],
+    "line": "皮去掉以后，人也轻松了一点。"
+  },
+  {
+    "id": "tomato-egg-noodles",
+    "name": "番茄鸡蛋面",
+    "emoji": "🍜",
+    "x": 0.1,
+    "price": 14,
+    "kcal": 480,
+    "min": 12,
+    "flavor": "酸甜家常",
+    "mood": [
+      "家常",
+      "治愈"
+    ],
+    "line": "冰箱里有什么，就接受什么。"
+  },
+  {
+    "id": "quinoa-chicken-salad",
+    "name": "藜麦鸡胸沙拉",
+    "emoji": "🥗",
+    "x": 0.72,
+    "price": 38,
+    "kcal": 320,
+    "min": 10,
+    "flavor": "清爽油醋",
+    "mood": [
+      "轻盈",
+      "清醒",
+      "自律"
+    ],
+    "line": "你在咀嚼的，其实是对明天的承诺。"
+  },
+  {
+    "id": "light-sandwich",
+    "name": "轻食三明治",
+    "emoji": "🥪",
+    "x": 0.56,
+    "price": 26,
+    "kcal": 380,
+    "min": 8,
+    "flavor": "清淡",
+    "mood": [
+      "快速",
+      "轻盈"
+    ],
+    "line": "两片面包之间，是你还没放弃的人生。"
+  },
+  {
+    "id": "greek-yogurt",
+    "name": "希腊酸奶碗",
+    "emoji": "🥣",
+    "x": 0.62,
+    "price": 32,
+    "kcal": 300,
+    "min": 8,
+    "flavor": "酸甜奶香",
+    "mood": [
+      "轻盈",
+      "精致"
+    ],
+    "line": "把莓果摆整齐，是今天唯一能控制的事。"
+  },
+  {
+    "id": "avocado-toast",
+    "name": "牛油果吐司",
+    "emoji": "🥑",
+    "x": 0.5,
+    "price": 35,
+    "kcal": 350,
+    "min": 10,
+    "flavor": "清香",
+    "mood": [
+      "精致",
+      "清醒"
+    ],
+    "line": "切开一颗牛油果，是成年人最小型的胜利。"
+  },
+  {
+    "id": "shrimp-broccoli",
+    "name": "白灼虾配西兰花",
+    "emoji": "🍤",
+    "x": 0.56,
+    "price": 48,
+    "kcal": 280,
+    "min": 20,
+    "flavor": "清淡鲜甜",
+    "mood": [
+      "克制",
+      "体面"
+    ],
+    "line": "不油不咸，但心里有数。"
+  },
+  {
+    "id": "eggs-soymilk",
+    "name": "水煮蛋配无糖豆浆",
+    "emoji": "🥚",
+    "x": 0.82,
+    "price": 8,
+    "kcal": 220,
+    "min": 5,
+    "flavor": "原味",
+    "mood": [
+      "克制",
+      "清醒"
+    ],
+    "line": "这不是一顿饭，这是一份声明。"
+  },
+  {
+    "id": "chicken-wrap",
+    "name": "鸡胸肉卷饼",
+    "emoji": "🌯",
+    "x": 0.48,
+    "price": 25,
+    "kcal": 400,
+    "min": 10,
+    "flavor": "清爽",
+    "mood": [
+      "快速",
+      "自律"
+    ],
+    "line": "卷起来的不只是鸡胸，还有情绪。"
+  },
+  {
+    "id": "poke-bowl",
+    "name": "三文鱼藜麦波奇碗",
+    "emoji": "🍱",
+    "x": 0.58,
+    "price": 58,
+    "kcal": 420,
+    "min": 12,
+    "flavor": "清爽鲜甜",
+    "mood": [
+      "精致",
+      "轻盈"
+    ],
+    "line": "看起来很贵，其实是在给自己定价。"
+  },
+  {
+    "id": "buddha-bowl",
+    "name": "素食佛碗",
+    "emoji": "🥙",
+    "x": 0.66,
+    "price": 45,
+    "kcal": 380,
+    "min": 15,
+    "flavor": "谷物清香",
+    "mood": [
+      "平静",
+      "自律"
+    ],
+    "line": "吃完这碗，你会短暂地不想争辩。"
+  },
+  {
+    "id": "konjac-salad",
+    "name": "凉拌魔芋丝",
+    "emoji": "🥢",
+    "x": 0.76,
+    "price": 16,
+    "kcal": 150,
+    "min": 8,
+    "flavor": "酸辣清爽",
+    "mood": [
+      "克制",
+      "轻盈"
+    ],
+    "line": "低卡到有点哲学：你到底在饿什么？"
+  },
+  {
+    "id": "kale-smoothie",
+    "name": "羽衣甘蓝果昔",
+    "emoji": "🥤",
+    "x": 0.86,
+    "price": 28,
+    "kcal": 180,
+    "min": 5,
+    "flavor": "青草微甜",
+    "mood": [
+      "清醒",
+      "自律"
+    ],
+    "line": "喝下去的第一口，你就想重新做人。"
+  },
+  {
+    "id": "apple-water",
+    "name": "一个苹果和一升水",
+    "emoji": "🍎",
+    "x": 0.95,
+    "price": 5,
+    "kcal": 100,
+    "min": 2,
+    "flavor": "脆甜",
+    "mood": [
+      "极简",
+      "嘴硬"
+    ],
+    "line": "这不是节食，这是重塑意志力。"
+  },
+  {
+    "id": "black-coffee",
+    "name": "无糖冰美式",
+    "emoji": "☕",
+    "x": 0.9,
+    "price": 18,
+    "kcal": 5,
+    "min": 3,
+    "flavor": "苦",
+    "mood": [
+      "清醒",
+      "自虐"
+    ],
+    "line": "苦味是成年人的入场券。"
+  },
+  {
+    "id": "convenience-box",
+    "name": "便利店鸡胸配关东煮",
+    "emoji": "🏪",
+    "x": 0.4,
+    "price": 20,
+    "kcal": 320,
+    "min": 5,
+    "flavor": "清淡",
+    "mood": [
+      "凑合",
+      "自律"
+    ],
+    "line": "便利店的灯，是加班人唯一的太阳。"
+  },
+  {
+    "id": "tofu-century-egg",
+    "name": "皮蛋豆腐",
+    "emoji": "🍲",
+    "x": 0.34,
+    "price": 12,
+    "kcal": 220,
+    "min": 5,
+    "flavor": "咸鲜清凉",
+    "mood": [
+      "简单",
+      "清醒"
+    ],
+    "line": "凉拌的，拌得开也放得下。"
+  },
+  {
+    "id": "cucumber-dip",
+    "name": "黄瓜蘸酱",
+    "emoji": "🥒",
+    "x": 0.8,
+    "price": 6,
+    "kcal": 90,
+    "min": 3,
+    "flavor": "清脆",
+    "mood": [
+      "极简",
+      "克制"
+    ],
+    "line": "清脆一声，像某种自我提醒。"
+  },
+  {
+    "id": "oat-bowl",
+    "name": "燕麦酸奶碗",
+    "emoji": "🥣",
+    "x": 0.6,
+    "price": 30,
+    "kcal": 340,
+    "min": 8,
+    "flavor": "谷物奶香",
+    "mood": [
+      "安稳",
+      "轻盈"
+    ],
+    "line": "慢碳水的温柔，是稳住不崩。"
+  },
+  {
+    "id": "steamed-pumpkin",
+    "name": "蒸南瓜配水煮蛋",
+    "emoji": "🎃",
+    "x": 0.7,
+    "price": 10,
+    "kcal": 260,
+    "min": 15,
+    "flavor": "自然清甜",
+    "mood": [
+      "极简",
+      "养生"
+    ],
+    "line": "甜是南瓜自己的，不用你负责。"
+  },
+  {
+    "id": "wholewheat-sandwich",
+    "name": "全麦鸡胸三明治",
+    "emoji": "🥪",
+    "x": 0.52,
+    "price": 24,
+    "kcal": 350,
+    "min": 6,
+    "flavor": "清淡麦香",
+    "mood": [
+      "自律",
+      "快速"
+    ],
+    "line": "全麦的意思是：我认真对待过。"
+  },
+  {
+    "id": "grass-jelly",
+    "name": "龟苓膏（不加糖浆）",
+    "emoji": "🍮",
+    "x": 0.64,
+    "price": 15,
+    "kcal": 120,
+    "min": 5,
+    "flavor": "微苦回甘",
+    "mood": [
+      "自虐",
+      "清醒"
+    ],
+    "line": "苦先来，甜靠回忆。"
+  },
+  {
+    "id": "cold-soba-salad",
+    "name": "荞麦面沙拉",
+    "emoji": "🥗",
+    "x": 0.54,
+    "price": 32,
+    "kcal": 360,
+    "min": 12,
+    "flavor": "和风清爽",
+    "mood": [
+      "轻盈",
+      "自律"
+    ],
+    "line": "日式克制，配一点芝麻的温柔。"
+  },
+  {
+    "id": "egg-white-omelette",
+    "name": "蛋白卷配西兰花",
+    "emoji": "🍳",
+    "x": 0.68,
+    "price": 22,
+    "kcal": 240,
+    "min": 12,
+    "flavor": "清淡",
+    "mood": [
+      "自律",
+      "训练"
+    ],
+    "line": "你在为某个未来的自己攒力气。"
+  }
+]
