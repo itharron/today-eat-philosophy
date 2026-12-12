@@ -102,6 +102,17 @@ function clipLines(lines, maxLines) {
   return kept
 }
 
+/** 把字号收到 maxWidth 以内，避免长文本压到相邻的列或价格 */
+function fitText(ctx, text, maxWidth, baseSize, weight = '700', family = SERIF, minSize = 16) {
+  let size = baseSize
+  ctx.font = `${weight} ${size}px ${family}`
+  while (size > minSize && ctx.measureText(text).width > maxWidth) {
+    size -= 1
+    ctx.font = `${weight} ${size}px ${family}`
+  }
+  return size
+}
+
 export function renderShareCanvas(result, persona) {
   const { profile, picks, report } = result
   const W = 750
@@ -220,15 +231,19 @@ export function renderShareCanvas(result, persona) {
 
   y += 56
   picks.forEach((dish) => {
-    ctx.font = `400 34px ${SANS}`
+    const priceText = `¥${dish.price} · ${dish.kcal}kcal`
     ctx.fillStyle = COLORS.ink
+    ctx.font = `400 34px ${SANS}`
     ctx.fillText(dish.emoji, pad, y)
-    ctx.font = `600 36px ${SERIF}`
+    ctx.font = `400 21px ${SANS}`
+    const priceW = ctx.measureText(priceText).width
+    ctx.fillStyle = COLORS.ink
+    fitText(ctx, dish.name, W - pad - priceW - 24 - (pad + 56), 36, '600')
     ctx.fillText(dish.name, pad + 56, y)
     ctx.fillStyle = COLORS.soft
     ctx.font = `400 21px ${SANS}`
     ctx.textAlign = 'right'
-    ctx.fillText(`¥${dish.price} · ${dish.kcal}kcal`, W - pad, y - 2)
+    ctx.fillText(priceText, W - pad, y - 2)
     ctx.textAlign = 'left'
     y += 54
   })
@@ -399,7 +414,7 @@ export function renderWeeklyCanvas(weekly) {
     ctx.font = `400 20px ${SANS}`
     ctx.fillText(label, x, y)
     ctx.fillStyle = color || COLORS.ink
-    ctx.font = `700 54px ${SERIF}`
+    fitText(ctx, value, innerW / 2 - 20, 54)
     ctx.fillText(value, x, y + 64)
   }
 
@@ -574,7 +589,8 @@ export function renderTableCanvas(result, mealInfo) {
     ctx.font = `400 19px ${SANS}`
     ctx.fillText(label, x, 258)
     ctx.fillStyle = COLORS.ink
-    ctx.font = `700 40px ${SERIF}`
+    // 坐标这类长文本收到列宽以内，和右边那列的价格留出明确间距
+    fitText(ctx, value, colW - 44, 40)
     ctx.fillText(value, x, 304)
   }
   statCell(0, '合并指数', String(result.profile.index))
@@ -611,16 +627,20 @@ export function renderTableCanvas(result, mealInfo) {
 
   let y = 560
   result.picks.forEach((dish) => {
-    ctx.font = `400 30px ${SANS}`
+    const priceText = `¥${dish.price}`
     ctx.fillStyle = COLORS.ink
+    ctx.font = `400 30px ${SANS}`
     ctx.fillText(dish.emoji, pad, y)
-    ctx.font = `600 30px ${SERIF}`
+    ctx.font = `400 19px ${SANS}`
+    const priceW = ctx.measureText(priceText).width
+    ctx.fillStyle = COLORS.ink
+    fitText(ctx, dish.name, W - pad - priceW - 24 - (pad + 52), 30, '600')
     ctx.fillText(dish.name, pad + 52, y)
     ctx.fillStyle = COLORS.soft
     ctx.font = `400 19px ${SANS}`
     ctx.fillText(dish.role === 'staple' ? '主食' : dish.role === 'soup' || dish.role === 'drink' ? '汤饮' : '菜', pad + 52, y + 22)
     ctx.textAlign = 'right'
-    ctx.fillText(`¥${dish.price}`, W - pad, y)
+    ctx.fillText(priceText, W - pad, y)
     ctx.textAlign = 'left'
     y += 58
   })
