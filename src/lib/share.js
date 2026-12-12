@@ -528,3 +528,120 @@ function weeklyVerdictText(weekly) {
 export function downloadWeeklyImage(weekly) {
   return saveCanvas(renderWeeklyCanvas(weekly), `周报-${weekly.from}-${weekly.to}.png`)
 }
+
+/** 一桌人合诊的分享图 */
+export function renderTableCanvas(result, mealInfo) {
+  const W = 750
+  const H = 1240
+  const canvas = document.createElement('canvas')
+  const scale = 2
+  canvas.width = W * scale
+  canvas.height = H * scale
+  const ctx = canvas.getContext('2d')
+  ctx.scale(scale, scale)
+
+  const pad = 52
+  const innerW = W - pad * 2
+
+  paintPaper(ctx, W, H)
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 22px ${SANS}`
+  ctx.fillText('TABLE CONSULTATION ／ 一桌人', pad, 96)
+
+  ctx.fillStyle = COLORS.ink
+  ctx.font = `600 56px ${SERIF}`
+  ctx.fillText('这桌人适合吃', pad, 172)
+
+  ctx.textAlign = 'right'
+  ctx.font = `400 21px ${SANS}`
+  ctx.fillStyle = COLORS.soft
+  ctx.fillText(`${result.people} 人合诊`, W - pad, 138)
+  ctx.fillText(mealInfo ? mealInfo.label : '', W - pad, 168)
+  ctx.textAlign = 'left'
+
+  ctx.strokeStyle = COLORS.ink
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(pad, 210)
+  ctx.lineTo(W - pad, 210)
+  ctx.stroke()
+
+  const colW = innerW / 3
+  const statCell = (i, label, value) => {
+    const x = pad + colW * i
+    ctx.fillStyle = COLORS.soft
+    ctx.font = `400 19px ${SANS}`
+    ctx.fillText(label, x, 258)
+    ctx.fillStyle = COLORS.ink
+    ctx.font = `700 40px ${SERIF}`
+    ctx.fillText(value, x, 304)
+  }
+  statCell(0, '合并指数', String(result.profile.index))
+  statCell(1, '合并坐标', axisPosition(result.profile.x))
+  statCell(2, '人均实际', `¥${result.perHead}`)
+
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(pad, 334)
+  ctx.lineTo(W - pad, 334)
+  ctx.stroke()
+
+  ctx.fillStyle = COLORS.chili
+  ctx.font = `600 32px ${SERIF}`
+  ctx.fillText('全桌合计的这张处方', pad, 382)
+
+  ctx.fillStyle = COLORS.ink
+  ctx.font = `400 22px ${SERIF}`
+  const verdictText = `人均按最紧的 ¥${result.profile.budgetMax} 算，这桌合计 ¥${result.totalPrice}；主食 ${result.stapleTarget} 份、菜 ${result.dishTarget} 份、汤 1 份。`
+  wrapLines(ctx, verdictText, innerW)
+    .slice(0, 2)
+    .forEach((line, i) => ctx.fillText(line, pad, 420 + i * 30))
+
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.beginPath()
+  ctx.moveTo(pad, 480)
+  ctx.lineTo(W - pad, 480)
+  ctx.stroke()
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 20px ${SANS}`
+  ctx.fillText('这 一 桌', pad, 516)
+
+  let y = 560
+  result.picks.forEach((dish) => {
+    ctx.font = `400 30px ${SANS}`
+    ctx.fillStyle = COLORS.ink
+    ctx.fillText(dish.emoji, pad, y)
+    ctx.font = `600 30px ${SERIF}`
+    ctx.fillText(dish.name, pad + 52, y)
+    ctx.fillStyle = COLORS.soft
+    ctx.font = `400 19px ${SANS}`
+    ctx.fillText(dish.role === 'staple' ? '主食' : dish.role === 'soup' || dish.role === 'drink' ? '汤饮' : '菜', pad + 52, y + 22)
+    ctx.textAlign = 'right'
+    ctx.fillText(`¥${dish.price}`, W - pad, y)
+    ctx.textAlign = 'left'
+    y += 58
+  })
+
+  const footY = H - 92
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.beginPath()
+  ctx.moveTo(pad, footY - 40)
+  ctx.lineTo(W - pad, footY - 40)
+  ctx.stroke()
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 21px ${SANS}`
+  ctx.fillText('今天吃什么哲学 · 一桌人合诊', pad, footY)
+  ctx.fillText(`${result.people} 人 · 预算取最紧的那个`, pad, footY + 28)
+
+  stamp(ctx, W - 128, footY - 22)
+
+  return canvas
+}
+
+export function downloadTableImage(result, mealInfo) {
+  return saveCanvas(renderTableCanvas(result, mealInfo), `一桌人-${result.people}人.png`)
+}

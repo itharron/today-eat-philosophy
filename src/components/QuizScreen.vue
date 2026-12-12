@@ -2,6 +2,10 @@
 import { computed, ref } from 'vue'
 import { QUESTIONS } from '../data/copy'
 
+defineProps({
+  seatLabel: { type: String, default: '' }
+})
+
 const emit = defineEmits(['complete', 'back'])
 
 const step = ref(0)
@@ -53,7 +57,7 @@ function goBack() {
         ←
       </button>
       <p class="text-[10px] tracking-[0.28em] text-ink-faint">
-        {{ question.kicker }}
+        {{ seatLabel || question.kicker }}
       </p>
       <p class="text-[11px] tabnum text-ink-soft">{{ step + 1 }} / {{ QUESTIONS.length }}</p>
     </div>

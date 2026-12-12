@@ -7,10 +7,12 @@ import ResultScreen from './components/ResultScreen.vue'
 import PersonaScreen from './components/PersonaScreen.vue'
 import CalendarScreen from './components/CalendarScreen.vue'
 import WeeklyScreen from './components/WeeklyScreen.vue'
+import TableScreen from './components/TableScreen.vue'
 import { buildResult, rerollResult } from './lib/engine'
 import { computePersona } from './lib/persona'
 import { computeStreak } from './lib/streak'
 import { dayKey } from './lib/day'
+import { payloadFromHash, resultFromPayload } from './lib/link'
 import { detectMeal, describeMeal, MEALS } from './lib/meal'
 import {
   addMakeup,
@@ -47,9 +49,15 @@ onMounted(() => {
   rejected.value = loadRejected()
   makeups.value = loadMakeup()
   clockTimer = window.setInterval(() => (now.value = new Date()), 60 * 1000)
+  openSharedResult()
+  // 同一标签页里粘贴新链接时只改 hash，不会重新挂载
+  window.addEventListener('hashchange', openSharedResult)
 })
 
-onBeforeUnmount(() => window.clearInterval(clockTimer))
+onBeforeUnmount(() => {
+  window.clearInterval(clockTimer)
+  window.removeEventListener('hashchange', openSharedResult)
+})
 
 watch(screen, () => {
   window.scrollTo(0, 0)
@@ -61,6 +69,23 @@ function setMeal(meal) {
 
 function resetMeal() {
   mealOverride.value = null
+}
+
+/** 朋友发来的链接：重放同一份诊断，但不写入本地历史 */
+function openSharedResult() {
+  const payload = payloadFromHash(window.location.hash)
+  if (!payload) return
+  const shared = resultFromPayload(payload)
+  if (!shared) return
+  shared.mealInfo = describeMeal(shared.meal, new Date(shared.createdAt), false)
+  result.value = shared
+  screen.value = 'result'
+}
+
+function clearShareHash() {
+  if (window.location.hash) {
+    window.history.replaceState(null, '', window.location.pathname + window.location.search)
+  }
 }
 
 function handleComplete(answers) {
@@ -100,6 +125,7 @@ function handleAnalyzed() {
 }
 
 function restart() {
+  clearShareHash()
   quizKey.value += 1
   screen.value = 'quiz'
 }
@@ -130,6 +156,7 @@ function handleReject(dish) {
 }
 
 function goHome() {
+  clearShareHash()
   screen.value = 'home'
 }
 
@@ -143,6 +170,10 @@ function openCalendar() {
 
 function openWeekly() {
   screen.value = 'weekly'
+}
+
+function openTable() {
+  screen.value = 'table'
 }
 
 function handleMakeup(day) {
@@ -174,6 +205,7 @@ function handleClear() {
           @open-persona="openPersona"
           @open-calendar="openCalendar"
           @open-weekly="openWeekly"
+          @open-table="openTable"
           @set-meal="setMeal"
           @reset-meal="resetMeal"
         />
@@ -188,6 +220,7 @@ function handleClear() {
           :result="result"
           :persona="personaInfo.persona"
           :history-count="history.length"
+          :history="history"
           @again="restart"
           @reroll="handleReroll"
           @reject="handleReject"
@@ -216,6 +249,14 @@ function handleClear() {
         />
 
         <WeeklyScreen v-else-if="screen === 'weekly'" key="weekly" :history="history" @back="screen = 'home'" @start="restart" />
+
+        <TableScreen
+          v-else-if="screen === 'table'"
+          key="table"
+          :meal="currentMeal"
+          :meal-info="mealInfo"
+          @back="goHome"
+        />
       </Transition>
     </div>
   </div>

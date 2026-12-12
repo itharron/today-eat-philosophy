@@ -25,10 +25,12 @@ async function loadLib(name) {
   return import(pathToFileURL(outfile).href)
 }
 
-const { buildResult, rerollResult, ROLE_ORDER } = await loadLib('engine')
+const { buildResult, rerollResult, ROLE_ORDER, computeProfile } = await loadLib('engine')
 const { buildMonthCalendar } = await loadLib('calendar')
 const { computeStreak, streakTitle } = await loadLib('streak')
 const { buildWeekly } = await loadLib('weekly')
+const link = await loadLib('link')
+const table = await loadLib('table')
 const { RELAX_NOTICES } = await import(pathToFileURL(join(ROOT, 'src/data/copy.js')).href)
 
 // 简易 localStorage，用来验证「不想吃」的跨刷新持久化
@@ -324,6 +326,142 @@ const rec = (day, index, price, x = -0.3) => ({
   assert.equal(empty.indulgenceRate, null, '空历史放纵率应为 null')
   assert.equal(empty.persona.comparable, false, '空历史不应判定人格漂移')
   record('周报聚合', `均指 ${week.avgIndex} / 放纵率 ${week.indulgenceRate}% / 均价 ¥${week.avgPrice} / 漂移 ${week.persona.drifted}`)
+}
+
+/* ——— 以下为社交维度：可复现链接 / 一桌人合并 ——— */
+
+/* 9. 结果链接往返：朋友点开必须看到完全相同的一份 */
+{
+  const needs = ['hold-me', 'soft', 'gentle-win', 'win']
+  const betrayals = [
+    ['no', 8],
+    ['slight', 38],
+    ['yes', 68],
+    ['crushed', 96]
+  ]
+  const budgets = ['cheap', 'normal', 'decent', 'splurge']
+  const meals = ['breakfast', 'lunch', 'dinner', 'snack']
+  let cases = 0
+
+  for (const need of needs) {
+    for (const betrayal of betrayals) {
+      for (const budget of budgets) {
+        for (const meal of meals) {
+          const at = new Date('2026-12-12T19:10:00+08:00')
+          const original = buildResult(answersFor(need, betrayal, budget), at, meal)
+          const payload = link.encodePayload(original)
+          const replay = link.resultFromPayload(payload)
+
+          assert.ok(payload.startsWith('v1.'), `链接载荷格式不对：${payload}`)
+          assert.ok(replay, `${meal}/${need}/${budget}：链接无法重放`)
+          assert.equal(replay.profile.index, original.profile.index, '重放后被辜负指数变了')
+          assert.equal(replay.profile.x, original.profile.x, '重放后坐标变了')
+          assert.equal(replay.meal, meal, '重放后餐次变了')
+          assert.equal(replay.createdAt, original.createdAt, '重放后时间戳变了')
+          assert.equal(replay.report.number, original.report.number, '重放后诊断书编号变了')
+          assert.deepEqual(
+            replay.picks.map((d) => d.id),
+            original.picks.map((d) => d.id),
+            '重放后处方不同'
+          )
+          assert.equal(replay.friend, true, '重放结果应标记为朋友的诊断')
+          cases += 1
+        }
+      }
+    }
+  }
+
+  assert.equal(link.decodePayload('garbage'), null, '垃圾载荷必须被拒绝')
+  assert.equal(link.decodePayload('v2.0000.1.1'), null, '版本不符必须被拒绝')
+  assert.equal(link.decodePayload('v1.9999.1.1'), null, '越界选项必须被拒绝')
+  assert.equal(link.decodePayload('v1.00zz.1.1'), null, '非数字选项必须被拒绝')
+
+  const base = buildResult(answersFor('hold-me', ['yes', 68], 'decent'), new Date('2026-12-12T19:10:00+08:00'), 'dinner')
+  const rerolled = rerollResult(base, { roll: 1 })
+  const replayReroll = link.resultFromPayload(link.encodePayload(rerolled))
+  assert.deepEqual(
+    replayReroll.picks.map((d) => d.id),
+    rerolled.picks.map((d) => d.id),
+    '换一批之后分享的必须是最新那一套'
+  )
+
+  const compare = link.compareWithHistory(rerolled.profile, [
+    { ts: new Date('2026-11-01T12:00:00+08:00').getTime(), x: rerolled.profile.x + 0.01, index: rerolled.profile.index }
+  ])
+  assert.equal(compare.type, 'both', '同坐标同指数应给出呼应文案')
+  const none = link.compareWithHistory(rerolled.profile, [])
+  assert.equal(none.type, null, '无历史时不应硬凑呼应')
+  assert.ok(none.line.length > 0, '无历史时也要有文案')
+
+  record('结果链接往返', `${cases} 组答案 × 餐次全部重放一致，非法载荷已拒绝，换一批后链接跟随最新处方`)
+}
+
+/* 10. 一桌人：坐标取中位数、预算取最紧、一桌菜落在既有搭配规则内 */
+{
+  const median = (list) => {
+    const sorted = [...list].sort((a, b) => a - b)
+    const mid = Math.floor(sorted.length / 2)
+    return sorted.length % 2 ? sorted[mid] : (sorted[mid - 1] + sorted[mid]) / 2
+  }
+
+  const trio = [
+    answersFor('hold-me', ['yes', 68], 'splurge'),
+    answersFor('win', ['no', 8], 'cheap'),
+    answersFor('soft', ['slight', 38], 'decent')
+  ]
+  const merged = table.mergeProfiles(trio)
+  const expectedX = Math.round(median(trio.map((a) => computeProfile(a).x)) * 1000) / 1000
+  assert.equal(merged.profile.x, expectedX, '合并坐标应取三人中位数')
+  assert.equal(merged.profile.budgetMax, 20, '合并预算应取最紧的那个（¥20）')
+  assert.equal(merged.members.length, 3, '成员数应为 3')
+
+  const pair = table.mergeProfiles([trio[0], trio[1]])
+  const pairX = Math.round(median([computeProfile(trio[0]).x, computeProfile(trio[1]).x]) * 1000) / 1000
+  assert.equal(pair.profile.x, pairX, '偶数人时应取中间两个坐标的平均')
+
+  let cases = 0
+  for (const people of [2, 3, 4, 5, 6]) {
+    for (const budget of ['cheap', 'normal', 'decent', 'splurge']) {
+      for (const meal of ['breakfast', 'lunch', 'dinner', 'snack']) {
+        const list = []
+        for (let i = 0; i < people; i++) {
+          const needs = ['hold-me', 'soft', 'gentle-win', 'win']
+          const betrayal = [['no', 8], ['slight', 38], ['yes', 68], ['crushed', 96]][i % 4]
+          list.push(answersFor(needs[i % 4], betrayal, budget))
+        }
+        const result = table.buildTableResult(list, {
+          meal,
+          now: new Date('2026-12-12T19:10:00+08:00')
+        })
+        const label = `${people}人/${budget}/${meal}`
+        const { picks, totalPrice } = result
+        const budgetTotal = result.profile.budgetMax * people
+
+        assert.ok(picks.length >= people, `${label}：应至少配出 ${people} 份，实际 ${picks.length}`)
+        assert.ok(totalPrice <= budgetTotal, `${label}：总价 ${totalPrice} 超出 ${budgetTotal}`)
+
+        const carbs = picks.filter((d) => d.stapleType).length
+        assert.ok(carbs <= result.stapleTarget, `${label}：碳水 ${carbs} 份超过主食位 ${result.stapleTarget}`)
+        assert.ok(carbs <= people, `${label}：碳水份数不应超过人数`)
+
+        const ingredients = picks.map((d) => d.mainIngredient)
+        assert.equal(new Set(ingredients).size, ingredients.length, `${label}：主料重复 ${ingredients.join('/')}`)
+
+        const roles = picks.map((d) => d.role)
+        const sorted = [...roles].sort((a, b) => ROLE_ORDER[a] - ROLE_ORDER[b])
+        assert.deepEqual(roles, sorted, `${label}：结构未按主食/主菜/配菜/汤饮分层`)
+        assert.ok(roles.includes('staple'), `${label}：一桌菜里没有主食`)
+        assert.ok(
+          roles.includes('main') || roles.includes('side'),
+          `${label}：一桌菜里没有主菜或配菜`
+        )
+        picks.forEach((dish) => assert.ok(dish.meals.includes(meal), `${label}：${dish.name} 不属于 ${meal}`))
+        assert.equal(result.perHead, Math.round(totalPrice / people), `${label}：人均计算不一致`)
+        cases += 1
+      }
+    }
+  }
+  record('一桌人合并', `${cases} 组人数 × 预算 × 餐次均满足：份数≥人数、碳水≤主食位、主料不重复、总价≤最紧预算×人数`)
 }
 
 await rm(outDir, { recursive: true, force: true })

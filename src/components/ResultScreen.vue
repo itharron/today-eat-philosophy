@@ -3,11 +3,13 @@ import { computed, onMounted, ref } from 'vue'
 import { COMPROMISE_NOTES, RELAX_NOTICES } from '../data/copy'
 import { axisPosition, ROLE_LABEL, STAPLE_LABEL } from '../lib/engine'
 import { buildShareText, copyText, downloadShareImage } from '../lib/share'
+import { buildResultLink, compareWithHistory } from '../lib/link'
 
 const props = defineProps({
   result: { type: Object, required: true },
   persona: { type: Object, required: true },
-  historyCount: { type: Number, default: 0 }
+  historyCount: { type: Number, default: 0 },
+  history: { type: Array, default: () => [] }
 })
 
 const emit = defineEmits(['again', 'reroll', 'reject', 'open-persona', 'home'])
@@ -56,6 +58,11 @@ const relaxNotice = computed(() => {
   return relaxed ? RELAX_NOTICES[relaxed] || '' : ''
 })
 
+const isFriend = computed(() => Boolean(props.result.friend))
+const friendNote = computed(() =>
+  isFriend.value ? compareWithHistory(profile.value, props.history) : null
+)
+
 const stripPrefix = (text, prefix) => (text.startsWith(prefix) ? text.slice(prefix.length) : text)
 
 onMounted(() => {
@@ -96,6 +103,17 @@ async function copyShare() {
   showToast(ok ? '分享文案已复制' : '复制失败，请长按页面手动选择')
 }
 
+async function copyLink() {
+  const link = buildResultLink(props.result)
+  if (!link) {
+    showToast('这条结果无法生成链接，请重新诊断一次')
+    return
+  }
+  const text = `${buildShareText(props.result, null)}\n\n同一份诊断：${link}`
+  const ok = await copyText(text)
+  showToast(ok ? '结果链接已复制，朋友点开会看到同一份' : '复制失败，请手动复制地址栏')
+}
+
 function reroll() {
   emit('reroll')
 }
@@ -122,6 +140,16 @@ function rejectDish(dish) {
         {{ result.mealInfo ? result.mealInfo.label + ' · 诊断结果' : '诊断结果' }}
       </p>
       <span class="w-9" />
+    </div>
+
+    <!-- 朋友分享进来的诊断 -->
+    <div
+      v-if="isFriend"
+      class="mb-3 border border-dashed border-chili/60 bg-chili/5 px-4 py-3 anim-fade"
+    >
+      <p class="text-[9px] tracking-[0.26em] text-chili">这是朋友的诊断</p>
+      <p class="mt-1.5 font-serif-cn text-[12px] leading-6 text-ink-soft">{{ friendNote.line }}</p>
+      <p class="mt-1 text-[9px] text-ink-faint">这份没有写进你的本地记录，看完就可以放下。</p>
     </div>
 
     <!-- 诊断书 -->
@@ -253,6 +281,7 @@ function rejectDish(dish) {
                 </span>
               </div>
               <button
+                v-if="!isFriend"
                 type="button"
                 class="shrink-0 text-[9px] text-ink-faint underline decoration-dotted underline-offset-4 active:text-chili"
                 :aria-label="`不想吃 ${dish.name}`"
@@ -265,6 +294,7 @@ function rejectDish(dish) {
         </div>
 
         <button
+          v-if="!isFriend"
           type="button"
           class="mt-4 w-full border border-ink/25 py-3 text-[12px] tracking-wide active:bg-ink/5"
           @click="reroll"
@@ -330,6 +360,14 @@ function rejectDish(dish) {
         复制分享文案
       </button>
     </div>
+
+    <button
+      type="button"
+      class="mt-3 w-full border border-ink/25 py-3 text-[12px] tracking-wide active:bg-ink/5"
+      @click="copyLink"
+    >
+      复制结果链接 · 朋友点开看到同一份
+    </button>
 
     <!-- 饮食人格 -->
     <button

@@ -12,7 +12,15 @@ const props = defineProps({
   streakDays: { type: Number, default: 0 }
 })
 
-defineEmits(['start', 'open-persona', 'open-calendar', 'open-weekly', 'set-meal', 'reset-meal'])
+defineEmits([
+  'start',
+  'open-persona',
+  'open-calendar',
+  'open-weekly',
+  'open-table',
+  'set-meal',
+  'reset-meal'
+])
 
 const personaLabel = computed(() =>
   props.count >= 3 ? `${props.persona.name}` : '尚未确诊'
@@ -104,24 +112,30 @@ const personaLabel = computed(() =>
         <span class="text-[13px] tracking-[0.2em] opacity-70 transition group-hover:translate-x-1">→</span>
       </button>
 
-      <div class="mt-3 grid grid-cols-2 gap-1.5">
+      <div class="mt-3 grid grid-cols-3 gap-1.5">
         <button
           type="button"
-          class="border border-ink/20 px-3 py-2.5 text-left active:bg-ink/5"
+          class="border border-ink/20 px-2.5 py-2.5 text-left active:bg-ink/5"
           @click="$emit('open-calendar')"
         >
-          <span class="block text-[9px] tracking-[0.18em] text-ink-faint">被辜负日历</span>
-          <span class="mt-0.5 block font-serif-cn text-[15px]">
-            连续 {{ streakDays }} 天
-          </span>
+          <span class="block text-[9px] tracking-[0.16em] text-ink-faint">被辜负日历</span>
+          <span class="mt-0.5 block font-serif-cn text-[14px]">连续 {{ streakDays }} 天</span>
         </button>
         <button
           type="button"
-          class="border border-ink/20 px-3 py-2.5 text-left active:bg-ink/5"
+          class="border border-ink/20 px-2.5 py-2.5 text-left active:bg-ink/5"
           @click="$emit('open-weekly')"
         >
-          <span class="block text-[9px] tracking-[0.18em] text-ink-faint">近七日周报</span>
-          <span class="mt-0.5 block font-serif-cn text-[15px]">这一周的账</span>
+          <span class="block text-[9px] tracking-[0.16em] text-ink-faint">近七日周报</span>
+          <span class="mt-0.5 block font-serif-cn text-[14px]">这一周的账</span>
+        </button>
+        <button
+          type="button"
+          class="border border-ink/20 px-2.5 py-2.5 text-left active:bg-ink/5"
+          @click="$emit('open-table')"
+        >
+          <span class="block text-[9px] tracking-[0.16em] text-ink-faint">一桌人</span>
+          <span class="mt-0.5 block font-serif-cn text-[14px]">2–6 人合诊</span>
         </button>
       </div>
 

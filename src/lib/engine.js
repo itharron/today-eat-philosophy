@@ -318,12 +318,16 @@ export function buildReport({ profile, picks, now = new Date(), meal = null }) {
 }
 
 export function buildResult(answers, now = new Date(), meal = null, options = {}) {
-  const { historyIds = [], rejectedIds = [], seenIds = [], roll = 0 } = options
+  const { historyIds = [], rejectedIds = [], seenIds = [], roll = 0, seed = null } = options
   const profile = computeProfile(answers)
-  const rng = mulberry32(hashString(`${now.getTime()}-${profile.x}-${profile.index}-${meal || ''}-${roll}`))
+  const finalSeed =
+    seed === null || seed === undefined
+      ? hashString(`${now.getTime()}-${profile.x}-${profile.index}-${meal || ''}-${roll}`)
+      : seed >>> 0
+  const rng = mulberry32(finalSeed)
   const picked = pickDishes(profile, rng, meal, { historyIds, rejectedIds, seenIds })
   const report = buildReport({ profile, picks: picked.picks, now, meal })
-  return { profile, ...picked, report, meal, roll, createdAt: now.getTime() }
+  return { profile, ...picked, report, meal, roll, seed: finalSeed, createdAt: now.getTime() }
 }
 
 /**
@@ -339,14 +343,116 @@ export function rerollResult(result, options = {}) {
     now = new Date()
   } = options
   const { profile } = result
-  const rng = mulberry32(
-    hashString(`${result.createdAt}-${profile.x}-${profile.index}-${result.meal || ''}-${roll}`)
+  const seed = hashString(
+    `${result.createdAt}-${profile.x}-${profile.index}-${result.meal || ''}-${roll}`
   )
+  const rng = mulberry32(seed)
   const picked = pickDishes(profile, rng, result.meal, {
     historyIds,
     rejectedIds,
     seenIds,
     currentIds: result.picks.map((d) => d.id)
   })
-  return { ...result, ...picked, roll, rerolledAt: now.getTime() }
+  return { ...result, ...picked, roll, seed, rerolledAt: now.getTime() }
+}
+
+/**
+ * 一桌人：按人数配足主食、菜、汤。
+ * - 主食 ceil(人数/2) 份、菜 ceil(人数/2)+1 份、汤或饮品 1 份
+ * - 主食之外不再出现碳水（每人只有一份主食），主料全程不重复
+ * - 总价不超过「人均预算 × 人数」，即预算按最紧的那个人算
+ */
+export function pickTable(profile, rng, meal = null, people = 2, exclusions = {}) {
+  const { historyIds = [], rejectedIds = [], seenIds = [] } = exclusions
+  const skip = new Set([...historyIds, ...rejectedIds, ...seenIds])
+  const totalBudget = profile.budgetMax * people
+  const matchesMeal = (dish) => !meal || (Array.isArray(dish.meals) && dish.meals.includes(meal))
+
+  const affordable = DISHES.filter((d) => d.price <= totalBudget)
+  const affordableMeal = affordable.filter(matchesMeal)
+  let pool
+  if (affordableMeal.length >= 6) pool = affordableMeal
+  else if (affordable.length >= 8) pool = affordable
+  else pool = DISHES
+
+  const scored = pool
+    .map((dish) => ({ dish, s: scoreDish(dish, profile, meal, rng) }))
+    .sort((a, b) => b.s - a.s)
+
+  const stapleTarget = Math.max(1, Math.ceil(people / 2))
+  const dishTarget = Math.max(2, Math.ceil(people / 2) + 1)
+  const soupTarget = 1
+  const slotTotal = stapleTarget + dishTarget + soupTarget
+
+  const compose = (withSkip) => {
+    const picks = []
+    const used = new Set()
+    let remaining = totalBudget
+
+    /**
+     * 挑 count 份：先找价格不超过「剩余预算 / 剩余名额」的高分菜；
+     * 都超了就先拿最便宜的，避免一道菜吃掉整桌预算。
+     */
+    const take = (list, count) => {
+      let taken = 0
+      while (taken < count) {
+        const candidates = list.filter((item) => {
+          const dish = item.dish
+          if (withSkip && skip.has(dish.id)) return false
+          if (picks.some((p) => p.id === dish.id)) return false
+          if (used.has(dish.mainIngredient)) return false
+          return dish.price <= remaining
+        })
+        if (!candidates.length) break
+
+        const slotsLeft = Math.max(1, slotTotal - picks.length)
+        const fairCap = remaining / slotsLeft
+        const chosen =
+          candidates.find((item) => item.dish.price <= fairCap) ||
+          [...candidates].sort((a, b) => a.dish.price - b.dish.price)[0]
+
+        picks.push(chosen.dish)
+        used.add(chosen.dish.mainIngredient)
+        remaining -= chosen.dish.price
+        taken += 1
+      }
+      return taken
+    }
+
+    take(
+      scored.filter((i) => i.dish.role === 'staple'),
+      stapleTarget
+    )
+    take(
+      scored.filter((i) => (i.dish.role === 'main' || i.dish.role === 'side') && !i.dish.stapleType),
+      dishTarget
+    )
+    take(
+      scored.filter((i) => i.dish.role === 'soup' || i.dish.role === 'drink'),
+      soupTarget
+    )
+
+    return picks
+  }
+
+  let picks = compose(true)
+  if (picks.length < people) picks = compose(false)
+
+  picks.sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.name.localeCompare(b.name, 'zh'))
+
+  const totalPrice = picks.reduce((sum, d) => sum + d.price, 0)
+  const totalKcal = picks.reduce((sum, d) => sum + d.kcal, 0)
+  const maxMinutes = picks.length ? Math.max(...picks.map((d) => d.min)) : 0
+
+  return {
+    picks,
+    totalPrice,
+    totalKcal,
+    maxMinutes,
+    people,
+    perHead: people ? Math.round(totalPrice / people) : 0,
+    perHeadBudget: profile.budgetMax,
+    stapleTarget,
+    dishTarget
+  }
 }
