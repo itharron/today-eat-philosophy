@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onMounted, ref, watch } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref, watch } from 'vue'
 import HomeScreen from './components/HomeScreen.vue'
 import QuizScreen from './components/QuizScreen.vue'
 import AnalyzingScreen from './components/AnalyzingScreen.vue'
@@ -7,6 +7,7 @@ import ResultScreen from './components/ResultScreen.vue'
 import PersonaScreen from './components/PersonaScreen.vue'
 import { buildResult } from './lib/engine'
 import { computePersona } from './lib/persona'
+import { detectMeal, describeMeal, MEALS } from './lib/meal'
 import { addRecord, clearHistory, loadHistory } from './lib/storage'
 
 const screen = ref('home')
@@ -15,17 +16,38 @@ const result = ref(null)
 const quizKey = ref(0)
 const personaInfo = computed(() => computePersona(history.value))
 
+const now = ref(new Date())
+const mealOverride = ref(null)
+const autoMeal = computed(() => detectMeal(now.value))
+const currentMeal = computed(() => mealOverride.value || autoMeal.value)
+const isMealAuto = computed(() => !mealOverride.value)
+const mealInfo = computed(() => describeMeal(currentMeal.value, now.value, isMealAuto.value))
+let clockTimer = 0
+
 onMounted(() => {
   history.value = loadHistory()
+  clockTimer = window.setInterval(() => (now.value = new Date()), 60 * 1000)
 })
+
+onBeforeUnmount(() => window.clearInterval(clockTimer))
 
 watch(screen, () => {
   window.scrollTo(0, 0)
 })
 
+function setMeal(meal) {
+  mealOverride.value = meal
+}
+
+function resetMeal() {
+  mealOverride.value = null
+}
+
 function handleComplete(answers) {
-  const now = new Date()
-  result.value = buildResult(answers, now)
+  const at = new Date()
+  const built = buildResult(answers, at, currentMeal.value)
+  built.mealInfo = describeMeal(currentMeal.value, at, isMealAuto.value)
+  result.value = built
   screen.value = 'analyzing'
 }
 
@@ -42,6 +64,8 @@ function handleAnalyzed() {
     price: r.totalPrice,
     kcal: r.totalKcal,
     dishes: r.picks.map((d) => ({ id: d.id, name: d.name, emoji: d.emoji })),
+    meal: r.meal,
+    mealLabel: r.mealInfo ? r.mealInfo.label : '',
     needId: r.profile.needId,
     betrayalId: r.profile.betrayalId,
     budgetId: r.profile.budgetId
@@ -77,8 +101,14 @@ function handleClear() {
           key="home"
           :count="history.length"
           :persona="personaInfo.persona"
+          :meal="currentMeal"
+          :meal-info="mealInfo"
+          :is-auto="isMealAuto"
+          :meals="MEALS"
           @start="restart"
           @open-persona="openPersona"
+          @set-meal="setMeal"
+          @reset-meal="resetMeal"
         />
 
         <QuizScreen v-else-if="screen === 'quiz'" :key="'quiz-' + quizKey" @complete="handleComplete" @back="goHome" />

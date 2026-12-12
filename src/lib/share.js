@@ -17,9 +17,11 @@ const COLORS = {
 export function buildShareText(result, persona) {
   const { profile, picks, report } = result
   const dishes = picks.map((d) => d.name).join(' + ')
+  const meal = result.mealInfo ? `餐次：${result.mealInfo.label}` : ''
   const lines = [
     '【今日饮食诊断书】',
     `${report.number} ｜ ${report.dateLabel}`,
+    meal,
     `坐标：火锅派 ${profile.hotPercent}% / 沙拉派 ${100 - profile.hotPercent}%（${axisPosition(profile.x)}）`,
     `被辜负指数：${profile.index}/100`,
     `处方：${dishes}`,

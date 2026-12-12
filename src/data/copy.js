@@ -226,7 +226,7 @@ export const DOCTORS = [
 ]
 
 export const ANALYZING_LINES = [
-  '正在查阅 88 道菜的既往病史…',
+  '正在查阅 {count} 道菜的既往病史…',
   '正在计算被辜负指数…',
   '正在排除「你其实只是困了」的可能性…',
   '正在比对火锅派与沙拉派的边界…',

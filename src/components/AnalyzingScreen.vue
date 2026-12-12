@@ -1,15 +1,17 @@
 <script setup>
-import { onBeforeUnmount, onMounted, ref } from 'vue'
+import { computed, onBeforeUnmount, onMounted, ref } from 'vue'
 import { ANALYZING_LINES } from '../data/copy'
+import DISHES from '../data/dishes.json'
 
 const emit = defineEmits(['done'])
 const lineIndex = ref(0)
+const lines = computed(() => ANALYZING_LINES.map((l) => l.replace('{count}', DISHES.length)))
 let intervalId = 0
 let timerId = 0
 
 onMounted(() => {
   intervalId = window.setInterval(() => {
-    lineIndex.value = (lineIndex.value + 1) % ANALYZING_LINES.length
+    lineIndex.value = (lineIndex.value + 1) % lines.value.length
   }, 520)
   timerId = window.setTimeout(() => emit('done'), 2100)
 })
@@ -32,7 +34,7 @@ onBeforeUnmount(() => {
     </div>
 
     <p class="mt-10 font-serif-cn text-[17px] text-ink">正在为你写诊断书</p>
-    <p class="mt-3 h-6 text-center text-[12px] text-ink-faint">{{ ANALYZING_LINES[lineIndex] }}</p>
+    <p class="mt-3 h-6 text-center text-[12px] text-ink-faint">{{ lines[lineIndex] }}</p>
 
     <div class="mt-6 flex gap-2">
       <span

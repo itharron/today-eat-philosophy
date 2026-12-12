@@ -4,10 +4,14 @@ import DISHES from '../data/dishes.json'
 
 const props = defineProps({
   count: { type: Number, default: 0 },
-  persona: { type: Object, required: true }
+  persona: { type: Object, required: true },
+  meal: { type: String, default: 'lunch' },
+  mealInfo: { type: Object, required: true },
+  isAuto: { type: Boolean, default: true },
+  meals: { type: Array, default: () => [] }
 })
 
-defineEmits(['start', 'open-persona'])
+defineEmits(['start', 'open-persona', 'set-meal', 'reset-meal'])
 
 const personaLabel = computed(() =>
   props.count >= 3 ? `${props.persona.name}` : '尚未确诊'
@@ -54,6 +58,42 @@ const personaLabel = computed(() =>
 
     <!-- 操作区 -->
     <section class="pb-2">
+      <!-- 当前餐次 -->
+      <div class="mb-3 border border-ink/15 bg-paper/50 px-4 py-2.5">
+        <div class="flex items-baseline justify-between gap-2">
+          <div class="flex items-baseline gap-2">
+            <span class="text-[9px] tracking-[0.22em] text-ink-faint">当前餐次</span>
+            <span class="font-serif-cn text-[18px]">现在是{{ mealInfo.label }}</span>
+          </div>
+          <button
+            v-if="!isAuto"
+            type="button"
+            class="text-[9px] tracking-wide text-ink-faint underline decoration-dotted underline-offset-4"
+            @click="$emit('reset-meal')"
+          >
+            恢复自动
+          </button>
+          <span v-else class="shrink-0 text-[9px] tabnum text-ink-faint">{{ mealInfo.range }}</span>
+        </div>
+
+        <div class="mt-2 grid grid-cols-4 gap-1.5">
+          <button
+            v-for="m in meals"
+            :key="m.id"
+            type="button"
+            class="border py-1.5 text-[11px] tracking-wide transition"
+            :class="
+              meal === m.id
+                ? 'border-ink bg-ink text-paper'
+                : 'border-ink/15 text-ink-soft active:bg-ink/5'
+            "
+            @click="$emit('set-meal', m.id)"
+          >
+            {{ m.label }}
+          </button>
+        </div>
+      </div>
+
       <button
         type="button"
         class="group flex w-full items-center justify-between bg-ink px-6 py-4 text-paper transition active:scale-[0.99]"

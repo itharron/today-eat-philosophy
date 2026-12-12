@@ -94,7 +94,9 @@ async function copyShare() {
       >
         ←
       </button>
-      <p class="text-[10px] tracking-[0.3em] text-ink-faint">诊断结果</p>
+      <p class="text-[10px] tracking-[0.3em] text-ink-faint">
+        {{ result.mealInfo ? result.mealInfo.label + ' · 诊断结果' : '诊断结果' }}
+      </p>
       <span class="w-9" />
     </div>
 

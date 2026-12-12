@@ -13,7 +13,11 @@
       "治愈",
       "沸腾"
     ],
-    "line": "锅底会替你说话，你只需要涮。"
+    "line": "锅底会替你说话，你只需要涮。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "chaoshan-beefpot",
@@ -29,7 +33,11 @@
       "治愈",
       "认真"
     ],
-    "line": "把八秒的耐心，全部用在牛肉上。"
+    "line": "把八秒的耐心，全部用在牛肉上。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "coconut-chicken",
@@ -44,7 +52,11 @@
       "温柔",
       "治愈"
     ],
-    "line": "不辣，但足够把人从地上捞起来。"
+    "line": "不辣，但足够把人从地上捞起来。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "yunnan-mushroom",
@@ -60,7 +72,11 @@
       "治愈",
       "冒险"
     ],
-    "line": "先煮二十分钟，顺便把心事也煮软。"
+    "line": "先煮二十分钟，顺便把心事也煮软。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "mala-mix",
@@ -76,7 +92,12 @@
       "凑合",
       "上瘾"
     ],
-    "line": "没有汤，但每一口都在冒火。"
+    "line": "没有汤，但每一口都在冒火。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "crayfish",
@@ -92,7 +113,11 @@
       "痛快",
       "社交"
     ],
-    "line": "戴手套的人，暂时不用处理情绪。"
+    "line": "戴手套的人，暂时不用处理情绪。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "bbq-skewers",
@@ -108,7 +133,11 @@
       "夜",
       "社交"
     ],
-    "line": "炭火一响，白天的事就翻篇了。"
+    "line": "炭火一响，白天的事就翻篇了。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "army-stew",
@@ -123,7 +152,11 @@
       "热闹",
       "治愈"
     ],
-    "line": "把所有食材和情绪一起丢进去。"
+    "line": "把所有食材和情绪一起丢进去。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "suancai-fish",
@@ -138,7 +171,11 @@
       "痛快",
       "开胃"
     ],
-    "line": "酸是委屈，辣是反击。"
+    "line": "酸是委屈，辣是反击。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "maocai",
@@ -153,7 +190,11 @@
       "痛快",
       "凑合"
     ],
-    "line": "一个人的火锅，也是火锅。"
+    "line": "一个人的火锅，也是火锅。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "korean-fried-chicken",
@@ -169,7 +210,11 @@
       "堕落",
       "夜"
     ],
-    "line": "脆壳咬开的那声，是今天唯一的公道。"
+    "line": "脆壳咬开的那声，是今天唯一的公道。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "iron-pot-goose",
@@ -185,7 +230,10 @@
       "取暖",
       "东北"
     ],
-    "line": "等它炖好的那一小时，谁也不许提工作。"
+    "line": "等它炖好的那一小时，谁也不许提工作。",
+    "meals": [
+      "dinner"
+    ]
   },
   {
     "id": "chuanchuan",
@@ -200,7 +248,11 @@
       "痛快",
       "社交"
     ],
-    "line": "签子数得清，委屈数不清。"
+    "line": "签子数得清，委屈数不清。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "mala-xiangguo",
@@ -215,7 +267,11 @@
       "痛快",
       "补偿"
     ],
-    "line": "没有汤水，全是立场。"
+    "line": "没有汤水，全是立场。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "lamb-spine",
@@ -230,7 +286,10 @@
       "取暖",
       "痛快"
     ],
-    "line": "啃骨头的时候，人是没有心思难过的。"
+    "line": "啃骨头的时候，人是没有心思难过的。",
+    "meals": [
+      "dinner"
+    ]
   },
   {
     "id": "pork-tripe-chicken",
@@ -245,7 +304,11 @@
       "温柔",
       "治愈"
     ],
-    "line": "胡椒一上头，鼻子通了，人也通了。"
+    "line": "胡椒一上头，鼻子通了，人也通了。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "self-heating-pot",
@@ -261,7 +324,12 @@
       "孤独",
       "治愈"
     ],
-    "line": "撕开包装的那一刻，你至少做了个决定。"
+    "line": "撕开包装的那一刻，你至少做了个决定。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "wonton-red-oil",
@@ -276,7 +344,12 @@
       "治愈",
       "怀念"
     ],
-    "line": "一口一个，眼泪可以是辣的。"
+    "line": "一口一个，眼泪可以是辣的。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "luosifen",
@@ -292,7 +365,12 @@
       "痛快",
       "独处"
     ],
-    "line": "它够难闻，所以你不用解释自己今天多糟。"
+    "line": "它够难闻，所以你不用解释自己今天多糟。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "chongqing-noodles",
@@ -307,7 +385,11 @@
       "痛快",
       "凑合"
     ],
-    "line": "二两小面，足以支撑一个下午。"
+    "line": "二两小面，足以支撑一个下午。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
   },
   {
     "id": "jianbing",
@@ -323,7 +405,11 @@
       "快速",
       "治愈"
     ],
-    "line": "加两个蛋，是今天唯一舍得的部分。"
+    "line": "加两个蛋，是今天唯一舍得的部分。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "braised-platter",
@@ -338,7 +424,12 @@
       "下酒",
       "凑合"
     ],
-    "line": "切一盘，配任何心情都成立。"
+    "line": "切一盘，配任何心情都成立。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "teppanyaki-squid",
@@ -353,7 +444,11 @@
       "街头",
       "痛快"
     ],
-    "line": "滋啦一声，比任何安慰都直接。"
+    "line": "滋啦一声，比任何安慰都直接。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "pizza-12",
@@ -369,7 +464,12 @@
       "庆祝",
       "社交"
     ],
-    "line": "拉丝的长度，约等于你对生活的耐心。"
+    "line": "拉丝的长度，约等于你对生活的耐心。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "chicken-bucket",
@@ -385,7 +485,12 @@
       "痛快",
       "孤独"
     ],
-    "line": "双人份是给两个人写的，但你今天不需要别人。"
+    "line": "双人份是给两个人写的，但你今天不需要别人。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "double-burger",
@@ -400,7 +505,12 @@
       "堕落",
       "快速"
     ],
-    "line": "两片肉夹住的不只是芝士，还有你的情绪。"
+    "line": "两片肉夹住的不只是芝士，还有你的情绪。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "cheese-hotdog",
@@ -415,7 +525,12 @@
       "快速",
       "凑合"
     ],
-    "line": "能拉丝的都不算坏消息。"
+    "line": "能拉丝的都不算坏消息。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "crab-noodles",
@@ -430,7 +545,11 @@
       "体面",
       "自赏"
     ],
-    "line": "花的钱不多不少，刚好够体面。"
+    "line": "花的钱不多不少，刚好够体面。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "soup-dumpling",
@@ -445,7 +564,11 @@
       "体面",
       "温柔"
     ],
-    "line": "先开窗，后喝汤，最后再谈人生。"
+    "line": "先开窗，后喝汤，最后再谈人生。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
   },
   {
     "id": "shengjian",
@@ -460,7 +583,12 @@
       "治愈",
       "街头"
     ],
-    "line": "底部焦脆的那一层，是生活偶尔的仁慈。"
+    "line": "底部焦脆的那一层，是生活偶尔的仁慈。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "guotie",
@@ -475,7 +603,12 @@
       "治愈",
       "凑合"
     ],
-    "line": "一排排躺好，像终于愿意休息的你。"
+    "line": "一排排躺好，像终于愿意休息的你。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "beef-rice-noodle",
@@ -490,7 +623,12 @@
       "治愈",
       "快速"
     ],
-    "line": "汤喝完，事就想通了一半。"
+    "line": "汤喝完，事就想通了一半。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "lamb-soup",
@@ -505,7 +643,12 @@
       "取暖",
       "治愈"
     ],
-    "line": "天冷的时候，热汤比道理有用。"
+    "line": "天冷的时候，热汤比道理有用。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "congee-youtiao",
@@ -520,7 +663,10 @@
       "温柔",
       "养胃"
     ],
-    "line": "给胃一个台阶，也给自己一个。"
+    "line": "给胃一个台阶，也给自己一个。",
+    "meals": [
+      "breakfast"
+    ]
   },
   {
     "id": "wonton-soup",
@@ -535,7 +681,12 @@
       "温柔",
       "治愈"
     ],
-    "line": "小口小口地，把今天咽下去。"
+    "line": "小口小口地，把今天咽下去。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "tomato-beef-rice",
@@ -550,7 +701,11 @@
       "治愈",
       "家常"
     ],
-    "line": "番茄炖到化开，像有些事终于过去了。"
+    "line": "番茄炖到化开，像有些事终于过去了。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "japanese-curry",
@@ -565,7 +720,11 @@
       "安稳",
       "治愈"
     ],
-    "line": "不刺激，但稳稳地把你接住。"
+    "line": "不刺激，但稳稳地把你接住。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "unagi",
@@ -580,7 +739,11 @@
       "体面",
       "犒赏"
     ],
-    "line": "贵一点，是为了证明今天值得。"
+    "line": "贵一点，是为了证明今天值得。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "tonkotsu",
@@ -595,7 +758,12 @@
       "治愈",
       "专注"
     ],
-    "line": "吸面的声音，是允许自己失礼的声音。"
+    "line": "吸面的声音，是允许自己失礼的声音。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "tempura-udon",
@@ -610,7 +778,11 @@
       "安稳",
       "温柔"
     ],
-    "line": "汤是清的，天妇罗是脆的，心情可以居中。"
+    "line": "汤是清的，天妇罗是脆的，心情可以居中。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "sushi-12",
@@ -625,7 +797,11 @@
       "体面",
       "清醒"
     ],
-    "line": "十二个小决定，每一个都不后悔。"
+    "line": "十二个小决定，每一个都不后悔。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "salmon-don",
@@ -640,7 +816,11 @@
       "体面",
       "清醒"
     ],
-    "line": "不加热，不解释，不回头。"
+    "line": "不加热，不解释，不回头。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "tom-yum",
@@ -655,7 +835,11 @@
       "醒神",
       "开胃"
     ],
-    "line": "酸得很有礼貌，辣得很有分寸。"
+    "line": "酸得很有礼貌，辣得很有分寸。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "pho",
@@ -670,7 +854,11 @@
       "轻盈",
       "安稳"
     ],
-    "line": "加一撮香草，假装生活还有余地。"
+    "line": "加一撮香草，假装生活还有余地。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "hainanese-chicken",
@@ -685,7 +873,11 @@
       "安稳",
       "体面"
     ],
-    "line": "鸡油饭是温柔，姜蓉是底线。"
+    "line": "鸡油饭是温柔，姜蓉是底线。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "clear-malatang",
@@ -701,7 +893,12 @@
       "体面"
     ],
     "line": "形式还在，代价减半。这就是成年人的火锅。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "oden",
@@ -717,7 +914,12 @@
       "温柔"
     ],
     "line": "热气是真的，负担是假的。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "tomato-pot",
@@ -733,7 +935,11 @@
       "治愈"
     ],
     "line": "还是火锅，只是不再跟自己较劲。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "clear-skewers",
@@ -749,7 +955,11 @@
       "社交"
     ],
     "line": "签子照数，油不照算。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "yuanyang-pot",
@@ -766,7 +976,11 @@
       "嘴硬"
     ],
     "line": "人生就是鸳鸯锅，你总要选一边下筷子。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "sour-soup-beef",
@@ -782,7 +996,11 @@
       "开胃"
     ],
     "line": "有汤有肉，但没有那种要负责的辣。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "tomato-fish",
@@ -798,7 +1016,11 @@
       "温柔"
     ],
     "line": "假装在吃火锅，实际在照顾自己。",
-    "compromise": true
+    "compromise": true,
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "lotus-chicken-rice",
@@ -813,7 +1035,11 @@
       "折中",
       "安稳"
     ],
-    "line": "蒸出来的东西，脾气都不会太大。"
+    "line": "蒸出来的东西，脾气都不会太大。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "chicken-cold-noodles",
@@ -828,7 +1054,11 @@
       "折中",
       "开胃"
     ],
-    "line": "凉是态度，鸡丝是营养，麻酱是妥协。"
+    "line": "凉是态度，鸡丝是营养，麻酱是妥协。",
+    "meals": [
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "mushroom-chicken-rice",
@@ -843,7 +1073,11 @@
       "家常",
       "安稳"
     ],
-    "line": "不惊艳，但从不背叛你。"
+    "line": "不惊艳，但从不背叛你。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "chazuke",
@@ -858,7 +1092,12 @@
       "清淡",
       "清醒"
     ],
-    "line": "把一天泡软，再慢慢吃掉。"
+    "line": "把一天泡软，再慢慢吃掉。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "miso-onigiri",
@@ -873,7 +1112,12 @@
       "简单",
       "凑合"
     ],
-    "line": "最低限度的体面，也是体面。"
+    "line": "最低限度的体面，也是体面。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "soba",
@@ -888,7 +1132,11 @@
       "清醒",
       "轻盈"
     ],
-    "line": "吸溜完这一碗，脑子会重新上线。"
+    "line": "吸溜完这一碗，脑子会重新上线。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "steamed-fish-rice",
@@ -903,7 +1151,11 @@
       "清醒",
       "体面"
     ],
-    "line": "蒸鱼豉油一浇，日子突然有了秩序。"
+    "line": "蒸鱼豉油一浇，日子突然有了秩序。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "white-chicken",
@@ -918,7 +1170,11 @@
       "克制",
       "体面"
     ],
-    "line": "皮去掉以后，人也轻松了一点。"
+    "line": "皮去掉以后，人也轻松了一点。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "tomato-egg-noodles",
@@ -933,7 +1189,12 @@
       "家常",
       "治愈"
     ],
-    "line": "冰箱里有什么，就接受什么。"
+    "line": "冰箱里有什么，就接受什么。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "quinoa-chicken-salad",
@@ -949,7 +1210,11 @@
       "清醒",
       "自律"
     ],
-    "line": "你在咀嚼的，其实是对明天的承诺。"
+    "line": "你在咀嚼的，其实是对明天的承诺。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "light-sandwich",
@@ -964,7 +1229,12 @@
       "快速",
       "轻盈"
     ],
-    "line": "两片面包之间，是你还没放弃的人生。"
+    "line": "两片面包之间，是你还没放弃的人生。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "greek-yogurt",
@@ -979,7 +1249,11 @@
       "轻盈",
       "精致"
     ],
-    "line": "把莓果摆整齐，是今天唯一能控制的事。"
+    "line": "把莓果摆整齐，是今天唯一能控制的事。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "avocado-toast",
@@ -994,7 +1268,12 @@
       "精致",
       "清醒"
     ],
-    "line": "切开一颗牛油果，是成年人最小型的胜利。"
+    "line": "切开一颗牛油果，是成年人最小型的胜利。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "shrimp-broccoli",
@@ -1009,7 +1288,11 @@
       "克制",
       "体面"
     ],
-    "line": "不油不咸，但心里有数。"
+    "line": "不油不咸，但心里有数。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "eggs-soymilk",
@@ -1024,7 +1307,10 @@
       "克制",
       "清醒"
     ],
-    "line": "这不是一顿饭，这是一份声明。"
+    "line": "这不是一顿饭，这是一份声明。",
+    "meals": [
+      "breakfast"
+    ]
   },
   {
     "id": "chicken-wrap",
@@ -1039,7 +1325,12 @@
       "快速",
       "自律"
     ],
-    "line": "卷起来的不只是鸡胸，还有情绪。"
+    "line": "卷起来的不只是鸡胸，还有情绪。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "poke-bowl",
@@ -1054,7 +1345,11 @@
       "精致",
       "轻盈"
     ],
-    "line": "看起来很贵，其实是在给自己定价。"
+    "line": "看起来很贵，其实是在给自己定价。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "buddha-bowl",
@@ -1069,7 +1364,11 @@
       "平静",
       "自律"
     ],
-    "line": "吃完这碗，你会短暂地不想争辩。"
+    "line": "吃完这碗，你会短暂地不想争辩。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "konjac-salad",
@@ -1084,7 +1383,12 @@
       "克制",
       "轻盈"
     ],
-    "line": "低卡到有点哲学：你到底在饿什么？"
+    "line": "低卡到有点哲学：你到底在饿什么？",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "kale-smoothie",
@@ -1099,7 +1403,11 @@
       "清醒",
       "自律"
     ],
-    "line": "喝下去的第一口，你就想重新做人。"
+    "line": "喝下去的第一口，你就想重新做人。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "apple-water",
@@ -1114,7 +1422,11 @@
       "极简",
       "嘴硬"
     ],
-    "line": "这不是节食，这是重塑意志力。"
+    "line": "这不是节食，这是重塑意志力。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "black-coffee",
@@ -1129,7 +1441,11 @@
       "清醒",
       "自虐"
     ],
-    "line": "苦味是成年人的入场券。"
+    "line": "苦味是成年人的入场券。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "convenience-box",
@@ -1144,7 +1460,12 @@
       "凑合",
       "自律"
     ],
-    "line": "便利店的灯，是加班人唯一的太阳。"
+    "line": "便利店的灯，是加班人唯一的太阳。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "tofu-century-egg",
@@ -1159,7 +1480,12 @@
       "简单",
       "清醒"
     ],
-    "line": "凉拌的，拌得开也放得下。"
+    "line": "凉拌的，拌得开也放得下。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "cucumber-dip",
@@ -1174,7 +1500,12 @@
       "极简",
       "克制"
     ],
-    "line": "清脆一声，像某种自我提醒。"
+    "line": "清脆一声，像某种自我提醒。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
   },
   {
     "id": "oat-bowl",
@@ -1189,7 +1520,11 @@
       "安稳",
       "轻盈"
     ],
-    "line": "慢碳水的温柔，是稳住不崩。"
+    "line": "慢碳水的温柔，是稳住不崩。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
   },
   {
     "id": "steamed-pumpkin",
@@ -1204,7 +1539,11 @@
       "极简",
       "养生"
     ],
-    "line": "甜是南瓜自己的，不用你负责。"
+    "line": "甜是南瓜自己的，不用你负责。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
   },
   {
     "id": "wholewheat-sandwich",
@@ -1219,7 +1558,12 @@
       "自律",
       "快速"
     ],
-    "line": "全麦的意思是：我认真对待过。"
+    "line": "全麦的意思是：我认真对待过。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
   },
   {
     "id": "grass-jelly",
@@ -1234,7 +1578,10 @@
       "自虐",
       "清醒"
     ],
-    "line": "苦先来，甜靠回忆。"
+    "line": "苦先来，甜靠回忆。",
+    "meals": [
+      "snack"
+    ]
   },
   {
     "id": "cold-soba-salad",
@@ -1249,7 +1596,11 @@
       "轻盈",
       "自律"
     ],
-    "line": "日式克制，配一点芝麻的温柔。"
+    "line": "日式克制，配一点芝麻的温柔。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
   },
   {
     "id": "egg-white-omelette",
@@ -1264,6 +1615,2038 @@
       "自律",
       "训练"
     ],
-    "line": "你在为某个未来的自己攒力气。"
+    "line": "你在为某个未来的自己攒力气。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "ya-xue-fen-si-tang",
+    "name": "鸭血粉丝汤",
+    "emoji": "🦆",
+    "x": -0.08,
+    "price": 18,
+    "kcal": 420,
+    "min": 10,
+    "flavor": "鲜香微辣",
+    "mood": [
+      "治愈",
+      "家常",
+      "暖胃"
+    ],
+    "line": "一碗下去，血是热的，人也是。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "yan-shui-ya",
+    "name": "盐水鸭",
+    "emoji": "🦆",
+    "x": 0.16,
+    "price": 32,
+    "kcal": 380,
+    "min": 5,
+    "flavor": "咸鲜清香",
+    "mood": [
+      "体面",
+      "清醒",
+      "南京"
+    ],
+    "line": "皮白肉嫩，是南京人不动声色的骄傲。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "jin-ling-kao-ya",
+    "name": "金陵烤鸭",
+    "emoji": "🦆",
+    "x": -0.1,
+    "price": 35,
+    "kcal": 560,
+    "min": 10,
+    "flavor": "甜咸卤香",
+    "mood": [
+      "治愈",
+      "家常",
+      "满足"
+    ],
+    "line": "卤汁一浇，日子忽然有了着落。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-ban-ya",
+    "name": "南京板鸭",
+    "emoji": "🦆",
+    "x": 0.22,
+    "price": 45,
+    "kcal": 420,
+    "min": 8,
+    "flavor": "腊香咸鲜",
+    "mood": [
+      "体面",
+      "怀旧"
+    ],
+    "line": "越嚼越香，像把旧事慢慢咽下。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "pi-du-mian",
+    "name": "皮肚面",
+    "emoji": "🍜",
+    "x": -0.3,
+    "price": 22,
+    "kcal": 620,
+    "min": 15,
+    "flavor": "浓汤鲜辣",
+    "mood": [
+      "治愈",
+      "满足",
+      "南京"
+    ],
+    "line": "皮肚吸饱了汤，你也吸饱了力气。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "da-rou-mian",
+    "name": "大肉面",
+    "emoji": "🍜",
+    "x": -0.38,
+    "price": 25,
+    "kcal": 700,
+    "min": 15,
+    "flavor": "酱香浓油",
+    "mood": [
+      "痛快",
+      "满足",
+      "补偿"
+    ],
+    "line": "一块大肉盖住整碗面，也盖住今天。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "xiao-zhu-mian",
+    "name": "小煮面",
+    "emoji": "🍜",
+    "x": -0.18,
+    "price": 18,
+    "kcal": 520,
+    "min": 12,
+    "flavor": "清鲜家常",
+    "mood": [
+      "家常",
+      "温柔"
+    ],
+    "line": "什么都有点，什么都不多，刚刚好。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "lao-lu-mian",
+    "name": "老卤面",
+    "emoji": "🍜",
+    "x": -0.26,
+    "price": 20,
+    "kcal": 580,
+    "min": 12,
+    "flavor": "老卤咸香",
+    "mood": [
+      "怀旧",
+      "治愈"
+    ],
+    "line": "老卤是有记忆的，它记得每个回头的人。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "nan-jing-xiao-long-tang-bao",
+    "name": "南京小笼汤包",
+    "emoji": "🥟",
+    "x": -0.22,
+    "price": 22,
+    "kcal": 460,
+    "min": 15,
+    "flavor": "鲜甜汤汁",
+    "mood": [
+      "温柔",
+      "体面"
+    ],
+    "line": "先咬一个小口，别急，汤也需要被尊重。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "niu-rou-guo-tie",
+    "name": "牛肉锅贴",
+    "emoji": "🥟",
+    "x": -0.32,
+    "price": 20,
+    "kcal": 540,
+    "min": 15,
+    "flavor": "焦香牛肉",
+    "mood": [
+      "治愈",
+      "满足"
+    ],
+    "line": "底脆汁多，七家湾的队伍从不骗人。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "ya-you-su-shao-bing",
+    "name": "鸭油酥烧饼",
+    "emoji": "🥮",
+    "x": -0.28,
+    "price": 6,
+    "kcal": 300,
+    "min": 5,
+    "flavor": "酥香咸鲜",
+    "mood": [
+      "街头",
+      "快速",
+      "南京"
+    ],
+    "line": "掉一桌酥皮，是南京早晨的仪式感。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "tang-yu-miao",
+    "name": "糖芋苗",
+    "emoji": "🍮",
+    "x": 0.18,
+    "price": 10,
+    "kcal": 260,
+    "min": 5,
+    "flavor": "桂花甜糯",
+    "mood": [
+      "治愈",
+      "甜",
+      "怀旧"
+    ],
+    "line": "甜是南京的温柔，芋苗是它的证据。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "chi-dou-yuan-xiao",
+    "name": "赤豆元宵",
+    "emoji": "🍮",
+    "x": 0.14,
+    "price": 10,
+    "kcal": 300,
+    "min": 5,
+    "flavor": "豆沙甜糯",
+    "mood": [
+      "治愈",
+      "甜"
+    ],
+    "line": "小小的元宵，把心里的洞一颗颗填上。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "mei-hua-gao",
+    "name": "梅花糕",
+    "emoji": "🧁",
+    "x": 0.1,
+    "price": 8,
+    "kcal": 280,
+    "min": 5,
+    "flavor": "甜香软糯",
+    "mood": [
+      "甜",
+      "街头",
+      "怀旧"
+    ],
+    "line": "一朵五块钱的梅花，开在冬天的街口。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "zheng-fan-bao-you-tiao",
+    "name": "蒸饭包油条",
+    "emoji": "🍙",
+    "x": -0.2,
+    "price": 8,
+    "kcal": 420,
+    "min": 5,
+    "flavor": "米香酥脆",
+    "mood": [
+      "快速",
+      "街头",
+      "满足"
+    ],
+    "line": "糯米裹住油条，也裹住匆忙的早晨。",
+    "meals": [
+      "breakfast"
+    ]
+  },
+  {
+    "id": "xian-dou-fu-nao",
+    "name": "咸豆腐脑",
+    "emoji": "🥣",
+    "x": 0.06,
+    "price": 7,
+    "kcal": 180,
+    "min": 5,
+    "flavor": "咸鲜滑嫩",
+    "mood": [
+      "温柔",
+      "家常"
+    ],
+    "line": "一勺卤汁，把清晨调成了咸口。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-xiao-hun-tun",
+    "name": "南京小馄饨",
+    "emoji": "🥟",
+    "x": -0.12,
+    "price": 12,
+    "kcal": 320,
+    "min": 8,
+    "flavor": "汤鲜皮薄",
+    "mood": [
+      "温柔",
+      "治愈",
+      "怀旧"
+    ],
+    "line": "柴火气一起，城市就退后了一步。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "jin-ling-shi-jin-cai",
+    "name": "金陵什锦菜",
+    "emoji": "🥬",
+    "x": 0.42,
+    "price": 18,
+    "kcal": 220,
+    "min": 5,
+    "flavor": "清香爽口",
+    "mood": [
+      "清醒",
+      "家常",
+      "年味"
+    ],
+    "line": "十样菜拌在一起，是南京人的年夜饭底稿。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "gui-hua-tang-ou",
+    "name": "桂花糖藕",
+    "emoji": "🍯",
+    "x": 0.28,
+    "price": 16,
+    "kcal": 260,
+    "min": 5,
+    "flavor": "桂花甜糯",
+    "mood": [
+      "甜",
+      "温柔",
+      "怀旧"
+    ],
+    "line": "藕孔里塞满了糯米，也塞满了耐心。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-xun-yu",
+    "name": "南京熏鱼",
+    "emoji": "🐟",
+    "x": 0.04,
+    "price": 28,
+    "kcal": 340,
+    "min": 8,
+    "flavor": "甜咸酥香",
+    "mood": [
+      "体面",
+      "怀旧"
+    ],
+    "line": "外甜内咸，像大多数说不清的日子。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-xiang-du",
+    "name": "南京香肚",
+    "emoji": "🍖",
+    "x": 0.02,
+    "price": 30,
+    "kcal": 400,
+    "min": 5,
+    "flavor": "腊香咸鲜",
+    "mood": [
+      "体面",
+      "下酒"
+    ],
+    "line": "切片的时候，年味就回来了。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "zhuang-yuan-dou",
+    "name": "状元豆",
+    "emoji": "🫘",
+    "x": 0.34,
+    "price": 5,
+    "kcal": 120,
+    "min": 3,
+    "flavor": "五香微甜",
+    "mood": [
+      "零嘴",
+      "怀旧",
+      "街头"
+    ],
+    "line": "一颗接一颗，把焦虑嚼成了豆子。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "hui-lu-gan",
+    "name": "回卤干",
+    "emoji": "🍢",
+    "x": 0.02,
+    "price": 8,
+    "kcal": 160,
+    "min": 5,
+    "flavor": "卤香汤汁",
+    "mood": [
+      "街头",
+      "简单"
+    ],
+    "line": "吸一口卤汁，是南京给穷学生的拥抱。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-zhu-gan-si",
+    "name": "南京煮干丝",
+    "emoji": "🥢",
+    "x": 0.2,
+    "price": 12,
+    "kcal": 200,
+    "min": 8,
+    "flavor": "清鲜豆香",
+    "mood": [
+      "温柔",
+      "清醒"
+    ],
+    "line": "干丝切得细，日子也能被切细一点。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "qing-dun-xie-fen-shi-zi-tou",
+    "name": "清炖蟹粉狮子头",
+    "emoji": "🍲",
+    "x": -0.02,
+    "price": 38,
+    "kcal": 520,
+    "min": 30,
+    "flavor": "清鲜软糯",
+    "mood": [
+      "体面",
+      "温柔",
+      "隆重"
+    ],
+    "line": "肉圆不吵不闹，慢慢把你焐热。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-tang-zhou-ou",
+    "name": "南京糖粥藕",
+    "emoji": "🍮",
+    "x": 0.24,
+    "price": 10,
+    "kcal": 280,
+    "min": 5,
+    "flavor": "甜糯桂花",
+    "mood": [
+      "甜",
+      "治愈"
+    ],
+    "line": "藕断丝连，甜得理直气壮。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "luo-bo-si-duan-zi",
+    "name": "萝卜丝端子",
+    "emoji": "🥞",
+    "x": -0.16,
+    "price": 5,
+    "kcal": 220,
+    "min": 5,
+    "flavor": "酥脆咸香",
+    "mood": [
+      "街头",
+      "快速"
+    ],
+    "line": "炸得金黄，是南京街头的旧海报。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "wu-xiang-cha-ye-dan",
+    "name": "五香茶叶蛋",
+    "emoji": "🥚",
+    "x": 0.12,
+    "price": 3,
+    "kcal": 90,
+    "min": 3,
+    "flavor": "五香卤味",
+    "mood": [
+      "零嘴",
+      "简单"
+    ],
+    "line": "裂纹越多，越入味。人也是。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-suan-mei-tang",
+    "name": "南京酸梅汤",
+    "emoji": "🥤",
+    "x": 0.46,
+    "price": 8,
+    "kcal": 110,
+    "min": 2,
+    "flavor": "酸甜生津",
+    "mood": [
+      "清爽",
+      "醒神"
+    ],
+    "line": "酸得刚好，把困意一寸寸劝退。",
+    "meals": [
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "zheng-er-gao",
+    "name": "蒸儿糕",
+    "emoji": "🧁",
+    "x": 0.16,
+    "price": 6,
+    "kcal": 200,
+    "min": 5,
+    "flavor": "米香微甜",
+    "mood": [
+      "街头",
+      "怀旧"
+    ],
+    "line": "白雾一起，整条街都软了下来。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-gan-ban-mian",
+    "name": "南京干拌面",
+    "emoji": "🍜",
+    "x": -0.24,
+    "price": 16,
+    "kcal": 560,
+    "min": 10,
+    "flavor": "麻酱酱香",
+    "mood": [
+      "快速",
+      "满足"
+    ],
+    "line": "没有汤，但每根面都站得很稳。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "nan-jing-niu-rou-fen-si",
+    "name": "南京牛肉粉丝",
+    "emoji": "🍜",
+    "x": -0.18,
+    "price": 16,
+    "kcal": 460,
+    "min": 12,
+    "flavor": "鲜辣汤香",
+    "mood": [
+      "治愈",
+      "暖胃"
+    ],
+    "line": "粉丝滑下去，委屈也跟着滑下去。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ya-si-jian",
+    "name": "南京鸭四件",
+    "emoji": "🍗",
+    "x": -0.34,
+    "price": 26,
+    "kcal": 480,
+    "min": 10,
+    "flavor": "卤香微辣",
+    "mood": [
+      "下酒",
+      "痛快"
+    ],
+    "line": "从鸭头啃到鸭脚，日子就过去了。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "lu-ya-zhen",
+    "name": "卤鸭胗",
+    "emoji": "🍢",
+    "x": -0.3,
+    "price": 22,
+    "kcal": 300,
+    "min": 8,
+    "flavor": "卤香弹牙",
+    "mood": [
+      "下酒",
+      "零嘴"
+    ],
+    "line": "越嚼越有劲，像在跟生活较劲。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-lao-ya-bao",
+    "name": "南京老鸭煲",
+    "emoji": "🍲",
+    "x": 0.08,
+    "price": 68,
+    "kcal": 620,
+    "min": 90,
+    "flavor": "酸萝卜清鲜",
+    "mood": [
+      "温柔",
+      "养生",
+      "隆重"
+    ],
+    "line": "炖足两小时，把火气都炖成了汤。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "hong-shao-shi-zi-tou",
+    "name": "红烧狮子头",
+    "emoji": "🍖",
+    "x": -0.3,
+    "price": 32,
+    "kcal": 680,
+    "min": 30,
+    "flavor": "浓油赤酱",
+    "mood": [
+      "满足",
+      "家常",
+      "补偿"
+    ],
+    "line": "拳头大的肉圆，替你挡住一点风。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-tang-cu-pai-gu",
+    "name": "南京糖醋排骨",
+    "emoji": "🍖",
+    "x": -0.26,
+    "price": 38,
+    "kcal": 560,
+    "min": 20,
+    "flavor": "酸甜酱香",
+    "mood": [
+      "满足",
+      "庆祝"
+    ],
+    "line": "甜里带酸，是最诚实的成年人味道。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "yan-du-xian",
+    "name": "腌笃鲜",
+    "emoji": "🍲",
+    "x": 0.18,
+    "price": 48,
+    "kcal": 420,
+    "min": 60,
+    "flavor": "咸鲜笋香",
+    "mood": [
+      "温柔",
+      "季节",
+      "养生"
+    ],
+    "line": "春笋和咸肉在锅里握手言和。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-jiang-ya",
+    "name": "南京酱鸭",
+    "emoji": "🦆",
+    "x": 0.06,
+    "price": 36,
+    "kcal": 520,
+    "min": 10,
+    "flavor": "酱香甜咸",
+    "mood": [
+      "体面",
+      "满足"
+    ],
+    "line": "酱色一上，体面就回来了。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-cong-you-bing",
+    "name": "南京葱油饼",
+    "emoji": "🥞",
+    "x": -0.22,
+    "price": 7,
+    "kcal": 320,
+    "min": 8,
+    "flavor": "葱香酥脆",
+    "mood": [
+      "街头",
+      "快速"
+    ],
+    "line": "一层葱一层油，把清晨垫得厚实。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "ji-ming-tang-bao",
+    "name": "鸡鸣汤包",
+    "emoji": "🥟",
+    "x": -0.2,
+    "price": 24,
+    "kcal": 480,
+    "min": 15,
+    "flavor": "鲜甜汤汁",
+    "mood": [
+      "体面",
+      "温柔"
+    ],
+    "line": "排队的耐心，最后都化在一口汤里。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "gui-hua-gao",
+    "name": "桂花糕",
+    "emoji": "🧁",
+    "x": 0.26,
+    "price": 12,
+    "kcal": 240,
+    "min": 5,
+    "flavor": "桂花蜜甜",
+    "mood": [
+      "甜",
+      "温柔"
+    ],
+    "line": "桂花落在糕上，像秋天给你盖的章。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "jiu-niang-yuan-xiao",
+    "name": "酒酿元宵",
+    "emoji": "🍮",
+    "x": 0.12,
+    "price": 12,
+    "kcal": 320,
+    "min": 8,
+    "flavor": "酒香微甜",
+    "mood": [
+      "治愈",
+      "甜",
+      "怀旧"
+    ],
+    "line": "一点酒意，把今晚的锋芒泡软。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "wu-mi-fan",
+    "name": "乌米饭",
+    "emoji": "🍚",
+    "x": 0.24,
+    "price": 10,
+    "kcal": 300,
+    "min": 5,
+    "flavor": "清香微甜",
+    "mood": [
+      "怀旧",
+      "养生"
+    ],
+    "line": "黑得发亮，是江南四月的偏执。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "wan-dou-gao",
+    "name": "豌豆糕",
+    "emoji": "🧁",
+    "x": 0.2,
+    "price": 10,
+    "kcal": 260,
+    "min": 5,
+    "flavor": "豆香清甜",
+    "mood": [
+      "甜",
+      "怀旧"
+    ],
+    "line": "一口豆香，回到没有网络的小时候。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "lv-dou-gao",
+    "name": "绿豆糕",
+    "emoji": "🧁",
+    "x": 0.22,
+    "price": 12,
+    "kcal": 280,
+    "min": 3,
+    "flavor": "清凉甜糯",
+    "mood": [
+      "甜",
+      "清爽"
+    ],
+    "line": "入口即化，化掉一点没说出口的火。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-wu-xiang-niu-rou",
+    "name": "南京五香牛肉",
+    "emoji": "🍖",
+    "x": -0.12,
+    "price": 36,
+    "kcal": 400,
+    "min": 8,
+    "flavor": "五香咸鲜",
+    "mood": [
+      "体面",
+      "下酒"
+    ],
+    "line": "切得薄，才配得上慢慢讲的事。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "shao-bing-jia-you-tiao",
+    "name": "烧饼夹油条",
+    "emoji": "🥞",
+    "x": -0.34,
+    "price": 8,
+    "kcal": 480,
+    "min": 5,
+    "flavor": "酥香扎实",
+    "mood": [
+      "快速",
+      "满足",
+      "街头"
+    ],
+    "line": "碳水夹碳水，是对抗世界的双保险。",
+    "meals": [
+      "breakfast"
+    ]
+  },
+  {
+    "id": "nan-jing-yang-rou-tang",
+    "name": "南京羊肉汤",
+    "emoji": "🍲",
+    "x": -0.24,
+    "price": 30,
+    "kcal": 560,
+    "min": 30,
+    "flavor": "清鲜羊汤",
+    "mood": [
+      "取暖",
+      "治愈"
+    ],
+    "line": "入冬以后，南京人靠这碗汤续命。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "lao-mu-ji-tang-mian",
+    "name": "老母鸡汤面",
+    "emoji": "🍜",
+    "x": 0.02,
+    "price": 26,
+    "kcal": 600,
+    "min": 25,
+    "flavor": "鸡汤鲜香",
+    "mood": [
+      "温柔",
+      "治愈",
+      "养生"
+    ],
+    "line": "鸡汤不说话，但它全都知道。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "yang-chun-mian",
+    "name": "阳春面",
+    "emoji": "🍜",
+    "x": 0.1,
+    "price": 12,
+    "kcal": 440,
+    "min": 8,
+    "flavor": "清汤葱香",
+    "mood": [
+      "简单",
+      "清醒"
+    ],
+    "line": "清汤挂面，是体面最便宜的样子。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "xue-cai-rou-si-mian",
+    "name": "雪菜肉丝面",
+    "emoji": "🍜",
+    "x": -0.06,
+    "price": 18,
+    "kcal": 520,
+    "min": 12,
+    "flavor": "咸鲜开胃",
+    "mood": [
+      "家常",
+      "治愈"
+    ],
+    "line": "雪菜一炒，胃口和心情一起醒了。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-da-chang-mian",
+    "name": "南京大肠面",
+    "emoji": "🍜",
+    "x": -0.36,
+    "price": 26,
+    "kcal": 680,
+    "min": 15,
+    "flavor": "浓香卤味",
+    "mood": [
+      "痛快",
+      "上瘾"
+    ],
+    "line": "肥肠面一到，今天就算没白活。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "xun-yu-mian",
+    "name": "熏鱼面",
+    "emoji": "🍜",
+    "x": -0.02,
+    "price": 24,
+    "kcal": 560,
+    "min": 12,
+    "flavor": "甜咸鲜香",
+    "mood": [
+      "体面",
+      "怀旧"
+    ],
+    "line": "熏鱼卧在面上，像个体面的句号。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "su-shi-jin-mian",
+    "name": "素什锦面",
+    "emoji": "🍜",
+    "x": 0.3,
+    "price": 18,
+    "kcal": 420,
+    "min": 12,
+    "flavor": "清香素净",
+    "mood": [
+      "清醒",
+      "养生"
+    ],
+    "line": "素的不是寡淡，是给自己留白。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "shi-jin-dou-fu-lao",
+    "name": "什锦豆腐涝",
+    "emoji": "🥣",
+    "x": 0.16,
+    "price": 10,
+    "kcal": 220,
+    "min": 5,
+    "flavor": "咸鲜滑嫩",
+    "mood": [
+      "温柔",
+      "家常"
+    ],
+    "line": "豆腐涝里什么都有，像南京的包容。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "you-zha-chou-gan",
+    "name": "油炸臭干",
+    "emoji": "🧈",
+    "x": -0.42,
+    "price": 8,
+    "kcal": 260,
+    "min": 8,
+    "flavor": "臭香辣酱",
+    "mood": [
+      "街头",
+      "上瘾",
+      "痛快"
+    ],
+    "line": "闻着退三步，吃着往前冲。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "tang-chao-li-zi",
+    "name": "糖炒栗子",
+    "emoji": "🌰",
+    "x": 0.08,
+    "price": 15,
+    "kcal": 220,
+    "min": 3,
+    "flavor": "焦糖糯香",
+    "mood": [
+      "甜",
+      "取暖",
+      "季节"
+    ],
+    "line": "捧在手里的热，是冬天发的工资。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-kao-fu",
+    "name": "南京烤麸",
+    "emoji": "🍄",
+    "x": 0.2,
+    "price": 16,
+    "kcal": 260,
+    "min": 10,
+    "flavor": "甜咸软糯",
+    "mood": [
+      "家常",
+      "怀旧"
+    ],
+    "line": "孔孔吸汁，像会哭但不出声的人。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "su-ji-mian",
+    "name": "素鸡面",
+    "emoji": "🍜",
+    "x": 0.14,
+    "price": 16,
+    "kcal": 480,
+    "min": 12,
+    "flavor": "酱香素鲜",
+    "mood": [
+      "简单",
+      "家常"
+    ],
+    "line": "素鸡也是鸡，安慰不分真假。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "nan-jing-liang-fen",
+    "name": "南京凉粉",
+    "emoji": "🥢",
+    "x": 0.34,
+    "price": 10,
+    "kcal": 180,
+    "min": 5,
+    "flavor": "酸辣爽滑",
+    "mood": [
+      "清爽",
+      "开胃"
+    ],
+    "line": "滑进嘴里，暑气就滑走了。",
+    "meals": [
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "ya-you-ban-mian",
+    "name": "鸭油拌面",
+    "emoji": "🍜",
+    "x": -0.2,
+    "price": 16,
+    "kcal": 600,
+    "min": 10,
+    "flavor": "鸭油葱香",
+    "mood": [
+      "满足",
+      "怀旧",
+      "快速"
+    ],
+    "line": "一勺鸭油，是南京给你的私房偏爱。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "nan-jing-niu-rou-tang-shao-bing",
+    "name": "南京牛肉汤配烧饼",
+    "emoji": "🥣",
+    "x": -0.22,
+    "price": 22,
+    "kcal": 560,
+    "min": 20,
+    "flavor": "清鲜牛肉",
+    "mood": [
+      "取暖",
+      "满足"
+    ],
+    "line": "汤泡烧饼，硬汉也有柔软的部分。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "chi-dou-hu",
+    "name": "赤豆糊",
+    "emoji": "🍮",
+    "x": 0.18,
+    "price": 8,
+    "kcal": 280,
+    "min": 5,
+    "flavor": "豆沙甜糯",
+    "mood": [
+      "甜",
+      "治愈"
+    ],
+    "line": "糊糊的，稠稠的，把裂缝都补上。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "gui-hua-tang-yu-nai",
+    "name": "桂花糖芋艿",
+    "emoji": "🍮",
+    "x": 0.2,
+    "price": 10,
+    "kcal": 260,
+    "min": 5,
+    "flavor": "桂花甜糯",
+    "mood": [
+      "甜",
+      "温柔"
+    ],
+    "line": "芋艿软到心里，桂花香到过去。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-yan-shui-mao-dou",
+    "name": "南京盐水毛豆",
+    "emoji": "🫛",
+    "x": 0.24,
+    "price": 12,
+    "kcal": 160,
+    "min": 5,
+    "flavor": "咸鲜清香",
+    "mood": [
+      "下酒",
+      "零嘴"
+    ],
+    "line": "毛豆一剥，话就多了起来。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ya-xue-wang",
+    "name": "南京鸭血旺",
+    "emoji": "🌶️",
+    "x": -0.48,
+    "price": 28,
+    "kcal": 520,
+    "min": 20,
+    "flavor": "麻辣鲜香",
+    "mood": [
+      "痛快",
+      "开胃"
+    ],
+    "line": "鸭血滑，辣味直，南京也有它的火爆。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-shi-zi-tou-mian",
+    "name": "南京狮子头面",
+    "emoji": "🍜",
+    "x": -0.22,
+    "price": 26,
+    "kcal": 680,
+    "min": 20,
+    "flavor": "清鲜肉香",
+    "mood": [
+      "满足",
+      "体面"
+    ],
+    "line": "一颗狮子头卧在面上，像小小的靠山。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "nan-jing-lao-lu-gan-si",
+    "name": "南京老卤干丝",
+    "emoji": "🥢",
+    "x": 0.06,
+    "price": 14,
+    "kcal": 260,
+    "min": 8,
+    "flavor": "卤香豆鲜",
+    "mood": [
+      "家常",
+      "温柔"
+    ],
+    "line": "干丝吸饱老卤，慢慢把心也泡软。",
+    "meals": [
+      "breakfast",
+      "lunch"
+    ]
+  },
+  {
+    "id": "nan-jing-dou-fu-guo",
+    "name": "南京豆腐果",
+    "emoji": "🧈",
+    "x": -0.1,
+    "price": 8,
+    "kcal": 240,
+    "min": 8,
+    "flavor": "卤香多汁",
+    "mood": [
+      "街头",
+      "家常"
+    ],
+    "line": "豆腐果在卤里泡着，像在等一个懂它的人。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-zheng-jiao",
+    "name": "南京蒸饺",
+    "emoji": "🥟",
+    "x": 0.02,
+    "price": 16,
+    "kcal": 460,
+    "min": 12,
+    "flavor": "鲜香多汁",
+    "mood": [
+      "家常",
+      "满足"
+    ],
+    "line": "蒸饺一排排，像日子排好的队。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ya-jia-tang",
+    "name": "南京鸭架汤",
+    "emoji": "🍲",
+    "x": 0,
+    "price": 20,
+    "kcal": 360,
+    "min": 15,
+    "flavor": "清鲜汤香",
+    "mood": [
+      "温柔",
+      "养生",
+      "家常"
+    ],
+    "line": "鸭架不浪费，南京人把节俭熬成了鲜。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-su-cai-bao",
+    "name": "南京素菜包",
+    "emoji": "🥬",
+    "x": 0.3,
+    "price": 6,
+    "kcal": 180,
+    "min": 5,
+    "flavor": "清淡菜香",
+    "mood": [
+      "简单",
+      "清醒"
+    ],
+    "line": "包子青菜心，日子也留点余地。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ji-dan-han-bao",
+    "name": "南京鸡蛋汉堡",
+    "emoji": "🍔",
+    "x": -0.28,
+    "price": 8,
+    "kcal": 380,
+    "min": 6,
+    "flavor": "咸香软嫩",
+    "mood": [
+      "街头",
+      "快速"
+    ],
+    "line": "校门口的鸡蛋汉堡，装着放学的黄昏。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ya-xue-dou-fu-tang",
+    "name": "南京鸭血豆腐汤",
+    "emoji": "🍲",
+    "x": 0,
+    "price": 16,
+    "kcal": 300,
+    "min": 10,
+    "flavor": "鲜香微辣",
+    "mood": [
+      "家常",
+      "暖胃"
+    ],
+    "line": "鸭血和豆腐都软，谁也不必逞强。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "nan-jing-ya-you-shao-mai",
+    "name": "南京鸭油烧卖",
+    "emoji": "🥟",
+    "x": -0.18,
+    "price": 12,
+    "kcal": 400,
+    "min": 8,
+    "flavor": "油润咸香",
+    "mood": [
+      "满足",
+      "街头"
+    ],
+    "line": "一笼烧卖，把清晨蒸得热气腾腾。",
+    "meals": [
+      "breakfast",
+      "snack"
+    ]
+  },
+  {
+    "id": "xiang-xi-xiao-chao-rou",
+    "name": "湘西小炒肉",
+    "emoji": "🌶️",
+    "x": -0.58,
+    "price": 42,
+    "kcal": 720,
+    "min": 20,
+    "flavor": "鲜辣下饭",
+    "mood": [
+      "痛快",
+      "下饭"
+    ],
+    "line": "辣椒炒肉，是湖南人递过来的拳头。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "shui-zhu-niu-rou",
+    "name": "水煮牛肉",
+    "emoji": "🌶️",
+    "x": -0.72,
+    "price": 58,
+    "kcal": 880,
+    "min": 30,
+    "flavor": "麻辣滚烫",
+    "mood": [
+      "痛快",
+      "出汗"
+    ],
+    "line": "红油盖住牛肉，也盖住你不想说的话。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "la-zi-ji",
+    "name": "辣子鸡",
+    "emoji": "🌶️",
+    "x": -0.66,
+    "price": 48,
+    "kcal": 760,
+    "min": 25,
+    "flavor": "干香麻辣",
+    "mood": [
+      "痛快",
+      "上瘾"
+    ],
+    "line": "在辣椒堆里找鸡，是成年人少有的专注。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "duo-jiao-yu-tou",
+    "name": "剁椒鱼头",
+    "emoji": "🌶️",
+    "x": -0.52,
+    "price": 68,
+    "kcal": 620,
+    "min": 35,
+    "flavor": "鲜辣咸香",
+    "mood": [
+      "体面",
+      "痛快",
+      "社交"
+    ],
+    "line": "一个大鱼头，压得住一桌人的沉默。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "gan-guo-niu-wa",
+    "name": "干锅牛蛙",
+    "emoji": "🐸",
+    "x": -0.6,
+    "price": 68,
+    "kcal": 700,
+    "min": 30,
+    "flavor": "香辣干锅",
+    "mood": [
+      "痛快",
+      "社交"
+    ],
+    "line": "腿肉一抿就脱骨，像今天终于松了口。",
+    "meals": [
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "guang-shi-shao-la-shuang-pin",
+    "name": "广式烧腊双拼",
+    "emoji": "🍖",
+    "x": -0.16,
+    "price": 42,
+    "kcal": 780,
+    "min": 15,
+    "flavor": "蜜汁咸香",
+    "mood": [
+      "体面",
+      "满足"
+    ],
+    "line": "叉烧和烧肉并排，像两种都想要的人生。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "la-wei-bao-zai-fan",
+    "name": "腊味煲仔饭",
+    "emoji": "🍚",
+    "x": -0.08,
+    "price": 38,
+    "kcal": 760,
+    "min": 30,
+    "flavor": "腊香锅巴",
+    "mood": [
+      "满足",
+      "怀旧",
+      "治愈"
+    ],
+    "line": "最香的永远是锅底那层焦。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "gan-chao-niu-he",
+    "name": "干炒牛河",
+    "emoji": "🍜",
+    "x": -0.24,
+    "price": 34,
+    "kcal": 720,
+    "min": 20,
+    "flavor": "镬气酱香",
+    "mood": [
+      "满足",
+      "街头"
+    ],
+    "line": "锅气一足，深夜就变得可以原谅。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "dong-po-rou",
+    "name": "东坡肉配饭",
+    "emoji": "🍖",
+    "x": -0.34,
+    "price": 42,
+    "kcal": 820,
+    "min": 30,
+    "flavor": "浓油赤酱",
+    "mood": [
+      "满足",
+      "治愈",
+      "补偿"
+    ],
+    "line": "颤巍巍的一块，替你扛住半个冬天。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "long-jing-xia-ren",
+    "name": "龙井虾仁",
+    "emoji": "🍤",
+    "x": 0.38,
+    "price": 68,
+    "kcal": 380,
+    "min": 20,
+    "flavor": "清鲜茶香",
+    "mood": [
+      "体面",
+      "清醒",
+      "精致"
+    ],
+    "line": "虾仁很轻，轻得像一次体面的退让。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "xie-fen-dou-fu",
+    "name": "蟹粉豆腐",
+    "emoji": "🦀",
+    "x": 0.08,
+    "price": 48,
+    "kcal": 420,
+    "min": 20,
+    "flavor": "鲜香滑嫩",
+    "mood": [
+      "体面",
+      "温柔"
+    ],
+    "line": "豆腐吞下蟹粉，像温柔吞下委屈。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "lan-zhou-niu-rou-mian",
+    "name": "兰州牛肉面",
+    "emoji": "🍜",
+    "x": -0.1,
+    "price": 22,
+    "kcal": 560,
+    "min": 15,
+    "flavor": "清汤牛肉",
+    "mood": [
+      "快速",
+      "满足",
+      "暖胃"
+    ],
+    "line": "一清二白三红四绿，秩序感一碗装下。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "rou-jia-mo",
+    "name": "肉夹馍配冰峰",
+    "emoji": "🥙",
+    "x": -0.36,
+    "price": 18,
+    "kcal": 560,
+    "min": 10,
+    "flavor": "卤香酥脆",
+    "mood": [
+      "街头",
+      "满足",
+      "快速"
+    ],
+    "line": "馍酥肉烂，西北人的温柔很实在。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "yang-rou-pao-mo",
+    "name": "羊肉泡馍",
+    "emoji": "🍲",
+    "x": -0.3,
+    "price": 38,
+    "kcal": 760,
+    "min": 35,
+    "flavor": "浓汤羊肉",
+    "mood": [
+      "取暖",
+      "满足",
+      "隆重"
+    ],
+    "line": "掰馍的时间，刚好够把气消掉。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "xin-jiang-da-pan-ji",
+    "name": "新疆大盘鸡",
+    "emoji": "🍗",
+    "x": -0.56,
+    "price": 78,
+    "kcal": 980,
+    "min": 40,
+    "flavor": "香辣酱香",
+    "mood": [
+      "社交",
+      "痛快",
+      "庆祝"
+    ],
+    "line": "一大盘端上来，孤独就挤不进来。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "han-shi-shi-guo-ban-fan",
+    "name": "韩式石锅拌饭",
+    "emoji": "🍚",
+    "x": -0.04,
+    "price": 36,
+    "kcal": 620,
+    "min": 20,
+    "flavor": "辣酱锅巴",
+    "mood": [
+      "满足",
+      "家常"
+    ],
+    "line": "拌开之前，先允许自己乱一会儿。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "ri-shi-zha-zhu-pai",
+    "name": "日式炸猪排定食",
+    "emoji": "🍱",
+    "x": -0.18,
+    "price": 52,
+    "kcal": 880,
+    "min": 25,
+    "flavor": "酥脆咸香",
+    "mood": [
+      "满足",
+      "犒赏"
+    ],
+    "line": "咬开酥壳，里面是还愿意努力的自己。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "huang-men-ji-mi-fan",
+    "name": "黄焖鸡米饭",
+    "emoji": "🍚",
+    "x": -0.22,
+    "price": 24,
+    "kcal": 680,
+    "min": 15,
+    "flavor": "酱香浓郁",
+    "mood": [
+      "凑合",
+      "满足",
+      "快速"
+    ],
+    "line": "全国统一的味道，也是一种安全感。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "sha-xian-ban-mian",
+    "name": "沙县拌面配炖罐",
+    "emoji": "🍜",
+    "x": -0.1,
+    "price": 16,
+    "kcal": 520,
+    "min": 10,
+    "flavor": "花生酱香",
+    "mood": [
+      "凑合",
+      "快速"
+    ],
+    "line": "沙县不劝你振作，它只负责让你吃饱。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "gui-zhou-suan-tang-yu",
+    "name": "贵州酸汤鱼",
+    "emoji": "🐟",
+    "x": -0.4,
+    "price": 72,
+    "kcal": 560,
+    "min": 35,
+    "flavor": "酸辣开胃",
+    "mood": [
+      "开胃",
+      "痛快",
+      "社交"
+    ],
+    "line": "酸是提醒，辣是推你一把。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "dong-bei-suan-cai-bai-rou-guo",
+    "name": "东北酸菜白肉锅",
+    "emoji": "🍲",
+    "x": -0.44,
+    "price": 68,
+    "kcal": 720,
+    "min": 45,
+    "flavor": "酸香咸鲜",
+    "mood": [
+      "取暖",
+      "社交",
+      "家常"
+    ],
+    "line": "白肉一涮，冬天就短了一截。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "ri-shi-shou-xi-guo",
+    "name": "日式寿喜锅",
+    "emoji": "🍲",
+    "x": -0.3,
+    "price": 78,
+    "kcal": 680,
+    "min": 40,
+    "flavor": "甜咸酱香",
+    "mood": [
+      "温柔",
+      "满足",
+      "隆重"
+    ],
+    "line": "牛肉裹住蛋液，像被好好抱住。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "su-shi-neng-liang-wan",
+    "name": "素食能量碗",
+    "emoji": "🥗",
+    "x": 0.62,
+    "price": 42,
+    "kcal": 360,
+    "min": 10,
+    "flavor": "谷物清爽",
+    "mood": [
+      "轻盈",
+      "自律",
+      "平静"
+    ],
+    "line": "这碗里没有肉，但有秩序。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "ji-xiong-rou-sha-la",
+    "name": "鸡胸肉沙拉",
+    "emoji": "🥗",
+    "x": 0.66,
+    "price": 36,
+    "kcal": 340,
+    "min": 8,
+    "flavor": "清爽油醋",
+    "mood": [
+      "自律",
+      "轻盈"
+    ],
+    "line": "每一片菜叶，都在替你说「我还在管自己」。",
+    "meals": [
+      "lunch",
+      "dinner",
+      "snack"
+    ]
+  },
+  {
+    "id": "qi-pao-shui-jian-guo",
+    "name": "无糖气泡水配坚果",
+    "emoji": "🥜",
+    "x": 0.78,
+    "price": 14,
+    "kcal": 200,
+    "min": 3,
+    "flavor": "清淡微咸",
+    "mood": [
+      "极简",
+      "清醒",
+      "自虐"
+    ],
+    "line": "气泡炸开，是意志力在鼓掌。",
+    "meals": [
+      "snack"
+    ]
+  },
+  {
+    "id": "kao-san-wen-yu",
+    "name": "烤三文鱼配芦笋",
+    "emoji": "🐟",
+    "x": 0.52,
+    "price": 68,
+    "kcal": 420,
+    "min": 20,
+    "flavor": "清香微咸",
+    "mood": [
+      "精致",
+      "自律",
+      "体面"
+    ],
+    "line": "烤得刚好，像你努力维持的平衡。",
+    "meals": [
+      "lunch",
+      "dinner"
+    ]
+  },
+  {
+    "id": "zi-shu-ji-xiong-fan-tuan",
+    "name": "紫薯鸡胸饭团",
+    "emoji": "🍙",
+    "x": 0.58,
+    "price": 20,
+    "kcal": 360,
+    "min": 5,
+    "flavor": "谷物清淡",
+    "mood": [
+      "自律",
+      "快速"
+    ],
+    "line": "捏成团，是为了让意志力不掉渣。",
+    "meals": [
+      "breakfast",
+      "lunch",
+      "snack"
+    ]
+  },
+  {
+    "id": "bing-yao-ning-meng-cha",
+    "name": "冰摇柠檬茶",
+    "emoji": "🍹",
+    "x": 0.72,
+    "price": 12,
+    "kcal": 90,
+    "min": 3,
+    "flavor": "酸爽微甜",
+    "mood": [
+      "清爽",
+      "清醒"
+    ],
+    "line": "酸一下，人就醒了。",
+    "meals": [
+      "snack"
+    ]
   }
 ]

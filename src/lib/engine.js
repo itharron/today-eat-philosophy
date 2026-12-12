@@ -1,4 +1,5 @@
 import DISHES from '../data/dishes.json'
+import { MEAL_LABEL } from './meal'
 import {
   CHIEF_COMPLAINTS,
   HISTORY_BY_NEED,
@@ -87,11 +88,19 @@ export function axisPosition(x) {
 const INDULGENT_MOODS = ['痛快', '堕落', '治愈', '庆祝', '补偿', '取暖', '上瘾', '夜']
 const SOBER_MOODS = ['清醒', '轻盈', '自律', '克制', '极简', '训练', '养生']
 
-/** 依据坐标、被辜负指数、预算，从菜库中选 1–2 道 */
-export function pickDishes(profile, rng) {
+/** 依据坐标、被辜负指数、预算与餐次，从菜库中选 1–2 道 */
+export function pickDishes(profile, rng, meal = null) {
   const { x, index, band, budgetMax } = profile
+  const matchesMeal = (dish) => !meal || (Array.isArray(dish.meals) && dish.meals.includes(meal))
+
   const affordable = DISHES.filter((d) => d.price <= budgetMax)
-  const pool = affordable.length >= 8 ? affordable : DISHES
+  const affordableMeal = affordable.filter(matchesMeal)
+
+  // 优先当前餐次的菜；该餐次在预算内选择太少时再退回预算池 / 全库
+  let pool
+  if (affordableMeal.length >= 6) pool = affordableMeal
+  else if (affordable.length >= 8) pool = affordable
+  else pool = DISHES
 
   const scored = pool.map((dish) => {
     let s = 1 - Math.abs(dish.x - x) * 0.9
@@ -101,6 +110,8 @@ export function pickDishes(profile, rng) {
     } else if (dish.compromise) {
       s -= 0.06
     }
+
+    if (meal && matchesMeal(dish)) s += 0.22
 
     if (index >= 70 && dish.mood.some((m) => INDULGENT_MOODS.includes(m))) s += 0.09
     if (index <= 32 && dish.mood.some((m) => SOBER_MOODS.includes(m))) s += 0.07
@@ -142,7 +153,7 @@ const BUDGET_LABEL = {
 }
 
 /** 生成诊断书 */
-export function buildReport({ profile, picks, now = new Date() }) {
+export function buildReport({ profile, picks, now = new Date(), meal = null }) {
   const seed = hashString(`${now.getTime()}-${profile.x}-${picks.map((d) => d.id).join(',')}`)
   const rng = mulberry32(seed)
 
@@ -150,6 +161,7 @@ export function buildReport({ profile, picks, now = new Date() }) {
     now.getDate()
   ).padStart(2, '0')}`
   const number = `RX-${dateLabel.replace(/\./g, '')}-${String(Math.floor(rng() * 9000) + 1000)}`
+  const mealPart = meal ? ` · ${MEAL_LABEL[meal] || '加餐'}` : ''
 
   return {
     number,
@@ -157,7 +169,7 @@ export function buildReport({ profile, picks, now = new Date() }) {
     doctor: pick(DOCTORS, rng),
     basis: `依据：火锅派 ${profile.hotPercent}% · 指数 ${profile.index}/100 · 预算 ${
       BUDGET_LABEL[profile.budgetId] || '不限'
-    }。`,
+    }${mealPart}。`,
     chief: pick(CHIEF_COMPLAINTS[profile.level], rng),
     history: pick(HISTORY_BY_NEED[profile.needId], rng),
     diagnosis: pick(DIAGNOSIS_BY_SEGMENT[profile.segment], rng),
@@ -167,10 +179,10 @@ export function buildReport({ profile, picks, now = new Date() }) {
   }
 }
 
-export function buildResult(answers, now = new Date()) {
+export function buildResult(answers, now = new Date(), meal = null) {
   const profile = computeProfile(answers)
   const rng = mulberry32(hashString(`${now.getTime()}-${profile.x}-${profile.index}`))
-  const picked = pickDishes(profile, rng)
-  const report = buildReport({ profile, picks: picked.picks, now })
-  return { profile, ...picked, report, createdAt: now.getTime() }
+  const picked = pickDishes(profile, rng, meal)
+  const report = buildReport({ profile, picks: picked.picks, now, meal })
+  return { profile, ...picked, report, meal, createdAt: now.getTime() }
 }
