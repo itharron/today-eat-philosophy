@@ -1,6 +1,6 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
-import { COMPROMISE_NOTES } from '../data/copy'
+import { COMPROMISE_NOTES, RELAX_NOTICES } from '../data/copy'
 import { axisPosition, ROLE_LABEL, STAPLE_LABEL } from '../lib/engine'
 import { buildShareText, copyText, downloadShareImage } from '../lib/share'
 
@@ -10,7 +10,7 @@ const props = defineProps({
   historyCount: { type: Number, default: 0 }
 })
 
-const emit = defineEmits(['again', 'open-persona', 'home'])
+const emit = defineEmits(['again', 'reroll', 'reject', 'open-persona', 'home'])
 
 const toast = ref('')
 const counting = ref(0)
@@ -50,6 +50,12 @@ const structureText = computed(() =>
     .join(' + ')
 )
 
+const relaxNotice = computed(() => {
+  const { relaxed, repeated } = props.result
+  if (repeated) return RELAX_NOTICES.exhausted
+  return relaxed ? RELAX_NOTICES[relaxed] || '' : ''
+})
+
 const stripPrefix = (text, prefix) => (text.startsWith(prefix) ? text.slice(prefix.length) : text)
 
 onMounted(() => {
@@ -88,6 +94,15 @@ async function copyShare() {
   const text = buildShareText(props.result, hasPersona.value ? props.persona : null)
   const ok = await copyText(text)
   showToast(ok ? '分享文案已复制' : '复制失败，请长按页面手动选择')
+}
+
+function reroll() {
+  emit('reroll')
+}
+
+function rejectDish(dish) {
+  emit('reject', dish)
+  showToast(`已记下「${dish.name}」，已换一批`)
 }
 </script>
 
@@ -201,6 +216,13 @@ async function copyShare() {
         <p class="mt-1 text-[9px] leading-4 text-ink-faint">本餐结构：{{ structureText }}</p>
 
         <div
+          v-if="relaxNotice"
+          class="mt-3 border border-dashed border-brass/60 bg-brass/5 px-3 py-2"
+        >
+          <p class="text-[10px] leading-5 text-brass">{{ relaxNotice }}</p>
+        </div>
+
+        <div
           v-for="dish in picks"
           :key="dish.id"
           class="mt-3 flex gap-3 border border-ink/12 bg-paper/40 p-3"
@@ -220,17 +242,35 @@ async function copyShare() {
               {{ dish.flavor }} · {{ dish.kcal }} kcal · 约 {{ dish.min }} 分钟
             </p>
             <p class="mt-2 font-serif-cn text-[12px] leading-5 text-ink-soft">{{ dish.line }}</p>
-            <div class="mt-2 flex flex-wrap gap-1.5">
-              <span
-                v-for="m in dish.mood"
-                :key="m"
-                class="border border-ink/10 px-1.5 py-0.5 text-[9px] text-ink-faint"
+            <div class="mt-2 flex items-end justify-between gap-2">
+              <div class="flex flex-wrap gap-1.5">
+                <span
+                  v-for="m in dish.mood"
+                  :key="m"
+                  class="border border-ink/10 px-1.5 py-0.5 text-[9px] text-ink-faint"
+                >
+                  {{ m }}
+                </span>
+              </div>
+              <button
+                type="button"
+                class="shrink-0 text-[9px] text-ink-faint underline decoration-dotted underline-offset-4 active:text-chili"
+                :aria-label="`不想吃 ${dish.name}`"
+                @click="rejectDish(dish)"
               >
-                {{ m }}
-              </span>
+                不想吃
+              </button>
             </div>
           </div>
         </div>
+
+        <button
+          type="button"
+          class="mt-4 w-full border border-ink/25 py-3 text-[12px] tracking-wide active:bg-ink/5"
+          @click="reroll"
+        >
+          换一批 · 重新抽一餐
+        </button>
       </div>
 
       <div class="dotted-rule mt-5" />

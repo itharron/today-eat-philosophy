@@ -5,13 +5,22 @@ import QuizScreen from './components/QuizScreen.vue'
 import AnalyzingScreen from './components/AnalyzingScreen.vue'
 import ResultScreen from './components/ResultScreen.vue'
 import PersonaScreen from './components/PersonaScreen.vue'
-import { buildResult } from './lib/engine'
+import { buildResult, rerollResult } from './lib/engine'
 import { computePersona } from './lib/persona'
 import { detectMeal, describeMeal, MEALS } from './lib/meal'
-import { addRecord, clearHistory, loadHistory } from './lib/storage'
+import {
+  addRecord,
+  addRejected,
+  clearHistory,
+  loadHistory,
+  loadRejected,
+  recentDishIds
+} from './lib/storage'
 
 const screen = ref('home')
 const history = ref([])
+const rejected = ref([])
+const seenIds = ref([])
 const result = ref(null)
 const quizKey = ref(0)
 const personaInfo = computed(() => computePersona(history.value))
@@ -26,6 +35,7 @@ let clockTimer = 0
 
 onMounted(() => {
   history.value = loadHistory()
+  rejected.value = loadRejected()
   clockTimer = window.setInterval(() => (now.value = new Date()), 60 * 1000)
 })
 
@@ -45,7 +55,11 @@ function resetMeal() {
 
 function handleComplete(answers) {
   const at = new Date()
-  const built = buildResult(answers, at, currentMeal.value)
+  seenIds.value = []
+  const built = buildResult(answers, at, currentMeal.value, {
+    historyIds: recentDishIds(history.value),
+    rejectedIds: rejected.value
+  })
   built.mealInfo = describeMeal(currentMeal.value, at, isMealAuto.value)
   result.value = built
   screen.value = 'analyzing'
@@ -77,6 +91,31 @@ function handleAnalyzed() {
 function restart() {
   quizKey.value += 1
   screen.value = 'quiz'
+}
+
+/** 在同一组答案、餐次、预算下重新抽一餐；传出的菜不参与下一次抽取 */
+function rerollWith(rejectedIds) {
+  const current = result.value
+  if (!current) return
+  const nextSeen = Array.from(new Set([...seenIds.value, ...current.picks.map((d) => d.id)]))
+  result.value = rerollResult(current, {
+    roll: (current.roll || 0) + 1,
+    historyIds: recentDishIds(history.value),
+    rejectedIds,
+    seenIds: nextSeen,
+    now: new Date()
+  })
+  seenIds.value = nextSeen
+}
+
+function handleReroll() {
+  rerollWith(rejected.value)
+}
+
+function handleReject(dish) {
+  if (!dish || !dish.id) return
+  rejected.value = addRejected(dish.id)
+  rerollWith(rejected.value)
 }
 
 function goHome() {
@@ -123,6 +162,8 @@ function handleClear() {
           :persona="personaInfo.persona"
           :history-count="history.length"
           @again="restart"
+          @reroll="handleReroll"
+          @reject="handleReject"
           @open-persona="openPersona"
           @home="goHome"
         />

@@ -1,5 +1,8 @@
 const KEY = 'teph.history.v1'
+const REJECT_KEY = 'teph.rejected.v1'
 const MAX_RECORDS = 60
+const MAX_REJECTED = 120
+export const HISTORY_WINDOW = 10
 
 export function loadHistory() {
   try {
@@ -30,6 +33,52 @@ export function addRecord(record) {
 export function clearHistory() {
   try {
     localStorage.removeItem(KEY)
+  } catch {
+    /* 忽略 */
+  }
+  return []
+}
+
+/** 最近若干次处方里出现过的菜，用于换一批时优先排除 */
+export function recentDishIds(history, window = HISTORY_WINDOW) {
+  const ids = []
+  history.slice(0, window).forEach((record) => {
+    ;(record.dishes || []).forEach((dish) => {
+      if (dish && dish.id && !ids.includes(dish.id)) ids.push(dish.id)
+    })
+  })
+  return ids
+}
+
+/** 「不想吃」的菜：跨刷新保留，抽菜时优先后置 */
+export function loadRejected() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(REJECT_KEY) || '[]')
+    return Array.isArray(parsed) ? parsed.filter((id) => typeof id === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function saveRejected(list) {
+  try {
+    localStorage.setItem(REJECT_KEY, JSON.stringify(list.slice(0, MAX_REJECTED)))
+  } catch {
+    /* 隐私模式或配额满时静默失败，不影响主流程 */
+  }
+}
+
+export function addRejected(id) {
+  if (!id) return loadRejected()
+  const list = loadRejected().filter((item) => item !== id)
+  list.unshift(id)
+  saveRejected(list)
+  return list
+}
+
+export function clearRejected() {
+  try {
+    localStorage.removeItem(REJECT_KEY)
   } catch {
     /* 忽略 */
   }

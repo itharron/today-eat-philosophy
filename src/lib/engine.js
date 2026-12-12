@@ -141,8 +141,10 @@ function scoreDish(dish, profile, meal, rng) {
  * - 搭配一份主菜或配菜，主料不得与已有菜品重复
  * - 预算允许时再补一份汤/饮品，主料同样不得重复
  * 所有入选菜品总价不超过预算上限。
+ * skip 中的菜（近期吃过 / 已否掉 / 本次会话抽到过）不参与组合。
+ * 配不出 minPicks 份时返回 null，由调用方决定放宽哪一层排除。
  */
-export function pickDishes(profile, rng, meal = null) {
+function composeMeal(profile, rng, meal, skip, minPicks = 2) {
   const { budgetMax } = profile
   const matchesMeal = (dish) => !meal || (Array.isArray(dish.meals) && dish.meals.includes(meal))
 
@@ -155,8 +157,10 @@ export function pickDishes(profile, rng, meal = null) {
   else if (affordable.length >= 8) pool = affordable
   else pool = DISHES
 
-  const scored = pool.map((dish) => ({ dish, s: scoreDish(dish, profile, meal, rng) }))
-  scored.sort((a, b) => b.s - a.s)
+  const scored = pool
+    .map((dish) => ({ dish, s: scoreDish(dish, profile, meal, rng) }))
+    .filter((i) => !skip || !skip.has(i.dish.id))
+    .sort((a, b) => b.s - a.s)
 
   const withinBudget = scored.filter((i) => i.dish.price <= budgetMax)
   const centerSource = (withinBudget.length ? withinBudget : scored).filter(
@@ -201,11 +205,54 @@ export function pickDishes(profile, rng, meal = null) {
 
   picks.sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.name.localeCompare(b.name, 'zh'))
 
+  if (picks.length < minPicks) return null
+
   const totalPrice = picks.reduce((sum, d) => sum + d.price, 0)
   const totalKcal = picks.reduce((sum, d) => sum + d.kcal, 0)
   const maxMinutes = picks.length ? Math.max(...picks.map((d) => d.min)) : 0
 
   return { picks, totalPrice, totalKcal, maxMinutes }
+}
+
+/**
+ * 抽一餐，逐级放宽排除范围：
+ * 1. 同时排除近期吃过、本次会话抽到过、已否掉的菜，以及当前这套
+ * 2. 候选不足时先放开历史 / 会话记录，仍保留已否掉的菜与当前这套
+ * 3. 仍不足时放开已否掉的菜（当前这套仍然避开，保证换一批有变化）
+ * 4. 整库都不够时全部放开
+ * relaxed 为 null 表示没有放宽；否则为 'history' / 'all'，界面需要提示。
+ */
+export function pickDishes(profile, rng, meal = null, exclusions = {}) {
+  const { historyIds = [], rejectedIds = [], seenIds = [], currentIds = [] } = exclusions
+  const soft = new Set([...historyIds, ...seenIds])
+  const hard = new Set(rejectedIds)
+  const current = new Set(currentIds)
+  const union = (...sets) => new Set(sets.flatMap((set) => [...set]))
+  const sameAsCurrent = (picks) =>
+    current.size > 0 && picks.length === current.size && picks.every((d) => current.has(d.id))
+
+  const attempts = [
+    { skip: union(soft, hard, current), relaxed: null },
+    { skip: union(hard, current), relaxed: 'history' },
+    { skip: current, relaxed: 'all' },
+    { skip: new Set(), relaxed: 'all' }
+  ]
+
+  for (const { skip, relaxed } of attempts) {
+    const composed = composeMeal(profile, rng, meal, skip)
+    if (composed) {
+      return { ...composed, relaxed, excludedCount: skip.size, repeated: sameAsCurrent(composed.picks) }
+    }
+  }
+
+  // 极端情况：整库都配不出两份时，允许单菜方案
+  const fallback = composeMeal(profile, rng, meal, new Set(), 1) || {
+    picks: [],
+    totalPrice: 0,
+    totalKcal: 0,
+    maxMinutes: 0
+  }
+  return { ...fallback, relaxed: 'all', excludedCount: 0, repeated: sameAsCurrent(fallback.picks) }
 }
 
 /**
@@ -270,10 +317,36 @@ export function buildReport({ profile, picks, now = new Date(), meal = null }) {
   }
 }
 
-export function buildResult(answers, now = new Date(), meal = null) {
+export function buildResult(answers, now = new Date(), meal = null, options = {}) {
+  const { historyIds = [], rejectedIds = [], seenIds = [], roll = 0 } = options
   const profile = computeProfile(answers)
-  const rng = mulberry32(hashString(`${now.getTime()}-${profile.x}-${profile.index}`))
-  const picked = pickDishes(profile, rng, meal)
+  const rng = mulberry32(hashString(`${now.getTime()}-${profile.x}-${profile.index}-${meal || ''}-${roll}`))
+  const picked = pickDishes(profile, rng, meal, { historyIds, rejectedIds, seenIds })
   const report = buildReport({ profile, picks: picked.picks, now, meal })
-  return { profile, ...picked, report, meal, createdAt: now.getTime() }
+  return { profile, ...picked, report, meal, roll, createdAt: now.getTime() }
+}
+
+/**
+ * 「换一批」：沿用同一份坐标、指数、餐次与诊断书，只重新抽菜。
+ * 当前这套永不重复；吃过的菜与本次会话抽到过的菜参与排除，被否掉的菜优先后置。
+ */
+export function rerollResult(result, options = {}) {
+  const {
+    roll = (result.roll || 0) + 1,
+    historyIds = [],
+    rejectedIds = [],
+    seenIds = [],
+    now = new Date()
+  } = options
+  const { profile } = result
+  const rng = mulberry32(
+    hashString(`${result.createdAt}-${profile.x}-${profile.index}-${result.meal || ''}-${roll}`)
+  )
+  const picked = pickDishes(profile, rng, result.meal, {
+    historyIds,
+    rejectedIds,
+    seenIds,
+    currentIds: result.picks.map((d) => d.id)
+  })
+  return { ...result, ...picked, roll, rerolledAt: now.getTime() }
 }
