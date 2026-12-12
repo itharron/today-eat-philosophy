@@ -123,7 +123,7 @@ function requestClear() {
         </div>
       </div>
       <div class="flex justify-between border-t border-ink/10 px-3 py-2.5 text-[9px] text-ink-faint">
-        <span class="tabnum">坐标波动 ±{{ stats.sd === undefined ? '—' : stats.sd.toFixed(2) }}</span>
+        <span class="tabnum">坐标波动 ±{{ Number.isFinite(stats.sd) ? stats.sd.toFixed(2) : '—' }}</span>
         <span>波动越大，人格越难确诊</span>
       </div>
     </div>

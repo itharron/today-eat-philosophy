@@ -88,9 +88,62 @@ export function axisPosition(x) {
 const INDULGENT_MOODS = ['痛快', '堕落', '治愈', '庆祝', '补偿', '取暖', '上瘾', '夜']
 const SOBER_MOODS = ['清醒', '轻盈', '自律', '克制', '极简', '训练', '养生']
 
-/** 依据坐标、被辜负指数、预算与餐次，从菜库中选 1–2 道 */
-export function pickDishes(profile, rng, meal = null) {
+/* 一餐的结构：主食（碳水）+ 主菜/配菜（荤或素）+ 可选的汤/饮品。 */
+export const ROLE_ORDER = { staple: 0, main: 1, side: 2, soup: 3, drink: 4 }
+export const ROLE_LABEL = {
+  staple: '主食',
+  main: '主菜',
+  side: '配菜',
+  soup: '汤',
+  drink: '饮品'
+}
+export const STAPLE_LABEL = {
+  rice: '饭/粉',
+  noodle: '面',
+  bread: '饼/面包',
+  bun: '包子/烧卖',
+  dumpling: '饺/馄饨/汤包',
+  porridge: '粥',
+  grain: '杂粮'
+}
+
+/** 是否自带碳水（主食，或本身就是完整的饭/面/饼类主菜） */
+const hasCarb = (dish) => Boolean(dish.stapleType)
+
+function scoreDish(dish, profile, meal, rng) {
   const { x, index, band, budgetMax } = profile
+  const matchesMeal = !meal || (Array.isArray(dish.meals) && dish.meals.includes(meal))
+  let s = 1 - Math.abs(dish.x - x) * 0.9
+
+  if (band === 'middle') {
+    if (dish.compromise) s += 0.42
+  } else if (dish.compromise) {
+    s -= 0.06
+  }
+
+  if (meal && matchesMeal) s += 0.22
+
+  if (index >= 70 && dish.mood.some((m) => INDULGENT_MOODS.includes(m))) s += 0.09
+  if (index <= 32 && dish.mood.some((m) => SOBER_MOODS.includes(m))) s += 0.07
+
+  if (budgetMax < 900) {
+    const target = Math.max(budgetMax * 0.55, 10)
+    s += Math.max(0, 1 - Math.abs(dish.price - target) / Math.max(budgetMax, 12)) * 0.07
+  }
+
+  s += rng() * 0.18
+  return s
+}
+
+/**
+ * 按真实一餐的结构组合：
+ * - 碳水有且只有一份（主食，或自带主食的主菜，如汉堡/披萨/饭类）
+ * - 搭配一份主菜或配菜，主料不得与已有菜品重复
+ * - 预算允许时再补一份汤/饮品，主料同样不得重复
+ * 所有入选菜品总价不超过预算上限。
+ */
+export function pickDishes(profile, rng, meal = null) {
+  const { budgetMax } = profile
   const matchesMeal = (dish) => !meal || (Array.isArray(dish.meals) && dish.meals.includes(meal))
 
   const affordable = DISHES.filter((d) => d.price <= budgetMax)
@@ -102,47 +155,85 @@ export function pickDishes(profile, rng, meal = null) {
   else if (affordable.length >= 8) pool = affordable
   else pool = DISHES
 
-  const scored = pool.map((dish) => {
-    let s = 1 - Math.abs(dish.x - x) * 0.9
-
-    if (band === 'middle') {
-      if (dish.compromise) s += 0.42
-    } else if (dish.compromise) {
-      s -= 0.06
-    }
-
-    if (meal && matchesMeal(dish)) s += 0.22
-
-    if (index >= 70 && dish.mood.some((m) => INDULGENT_MOODS.includes(m))) s += 0.09
-    if (index <= 32 && dish.mood.some((m) => SOBER_MOODS.includes(m))) s += 0.07
-
-    if (budgetMax < 900) {
-      const target = Math.max(budgetMax * 0.55, 10)
-      s += Math.max(0, 1 - Math.abs(dish.price - target) / Math.max(budgetMax, 12)) * 0.07
-    }
-
-    s += rng() * 0.18
-    return { dish, s }
-  })
-
+  const scored = pool.map((dish) => ({ dish, s: scoreDish(dish, profile, meal, rng) }))
   scored.sort((a, b) => b.s - a.s)
-  const first = scored[0]
-  const picks = [first.dish]
 
-  const second = scored.find(
-    (item) =>
-      item.dish.id !== first.dish.id &&
-      item.s >= first.s - 0.18 &&
-      Math.abs(item.dish.x - first.dish.x) >= 0.12 &&
-      (budgetMax >= 900 || item.dish.price + first.dish.price <= budgetMax * 1.1)
+  const withinBudget = scored.filter((i) => i.dish.price <= budgetMax)
+  const centerSource = (withinBudget.length ? withinBudget : scored).filter(
+    (i) => i.dish.role === 'staple' || i.dish.role === 'main'
   )
-  if (second) picks.push(second.dish)
+
+  const picks = []
+  const usedIngredients = new Set()
+  let remaining = budgetMax
+
+  // 1) 主位：优先能配出完整一餐的菜
+  const canPair = (item) => companionPool(item.dish, scored, remaining - item.dish.price).length > 0
+  const centerItem = centerSource.find((i) => canPair(i)) || centerSource[0]
+
+  if (centerItem) {
+    picks.push(centerItem.dish)
+    usedIngredients.add(centerItem.dish.mainIngredient)
+    remaining -= centerItem.dish.price
+
+    // 2) 主菜或配菜：与主食结构互补，且主料不重复
+    const companions = companionPool(centerItem.dish, scored, remaining)
+    const companion = companions[0]
+    if (companion) {
+      picks.push(companion)
+      usedIngredients.add(companion.mainIngredient)
+      remaining -= companion.price
+
+      // 3) 可选的汤 / 饮品
+      const extra = scored.find(
+        (i) =>
+          (i.dish.role === 'soup' || i.dish.role === 'drink') &&
+          i.dish.price <= remaining &&
+          !usedIngredients.has(i.dish.mainIngredient)
+      )
+      if (extra) {
+        picks.push(extra.dish)
+        usedIngredients.add(extra.dish.mainIngredient)
+        remaining -= extra.dish.price
+      }
+    }
+  }
+
+  picks.sort((a, b) => ROLE_ORDER[a.role] - ROLE_ORDER[b.role] || a.name.localeCompare(b.name, 'zh'))
 
   const totalPrice = picks.reduce((sum, d) => sum + d.price, 0)
   const totalKcal = picks.reduce((sum, d) => sum + d.kcal, 0)
-  const maxMinutes = Math.max(...picks.map((d) => d.min))
+  const maxMinutes = picks.length ? Math.max(...picks.map((d) => d.min)) : 0
 
   return { picks, totalPrice, totalKcal, maxMinutes }
+}
+
+/**
+ * 主位之外可搭配的菜：
+ * - 主位自带碳水 → 只配主菜/配菜（且不能再带碳水），确保同类主食不重复
+ * - 主位不带碳水 → 必须补一份主食
+ * 同时排除主料重复与超预算的选项。
+ */
+function companionPool(center, scored, remaining) {
+  const centerHasCarb = hasCarb(center)
+  return scored
+    .filter((i) => {
+      const d = i.dish
+      if (d.id === center.id || d.price > remaining) return false
+      if (d.mainIngredient === center.mainIngredient) return false
+
+      if (centerHasCarb) {
+        return !hasCarb(d) && (d.role === 'side' || d.role === 'main')
+      }
+      return d.role === 'staple'
+    })
+    .map((i) => ({
+      ...i,
+      // 自带碳水的主位优先配素菜/小菜，避免整餐过荤
+      rank: i.s + (centerHasCarb && i.dish.role === 'side' ? 0.12 : 0)
+    }))
+    .sort((a, b) => b.rank - a.rank)
+    .map((i) => i.dish)
 }
 
 const BUDGET_LABEL = {

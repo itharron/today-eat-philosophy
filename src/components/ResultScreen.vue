@@ -1,7 +1,7 @@
 <script setup>
 import { computed, onMounted, ref } from 'vue'
 import { COMPROMISE_NOTES } from '../data/copy'
-import { axisPosition } from '../lib/engine'
+import { axisPosition, ROLE_LABEL, STAPLE_LABEL } from '../lib/engine'
 import { buildShareText, copyText, downloadShareImage } from '../lib/share'
 
 const props = defineProps({
@@ -40,6 +40,15 @@ const axisPercent = computed(() => ((profile.value.x + 1) / 2) * 100)
 const isMiddle = computed(() => profile.value.band === 'middle')
 const compromiseNote = computed(() => COMPROMISE_NOTES[profile.value.index % COMPROMISE_NOTES.length])
 const hasPersona = computed(() => props.historyCount >= 3)
+
+const roleLabel = (dish) =>
+  dish.stapleType ? `${ROLE_LABEL[dish.role]} · ${STAPLE_LABEL[dish.stapleType]}` : ROLE_LABEL[dish.role]
+
+const structureText = computed(() =>
+  picks.value
+    .map((dish) => (dish.stapleType ? `${ROLE_LABEL[dish.role]}（${STAPLE_LABEL[dish.stapleType]}）` : ROLE_LABEL[dish.role]))
+    .join(' + ')
+)
 
 const stripPrefix = (text, prefix) => (text.startsWith(prefix) ? text.slice(prefix.length) : text)
 
@@ -189,6 +198,7 @@ async function copyShare() {
         </div>
 
         <p class="mt-2 text-[9px] leading-4 text-ink-faint">{{ report.basis }}</p>
+        <p class="mt-1 text-[9px] leading-4 text-ink-faint">本餐结构：{{ structureText }}</p>
 
         <div
           v-for="dish in picks"
@@ -199,10 +209,13 @@ async function copyShare() {
             {{ dish.emoji }}
           </div>
           <div class="min-w-0 flex-1">
-            <div class="flex items-baseline justify-between gap-2">
-              <h3 class="truncate font-serif-cn text-[18px]">{{ dish.name }}</h3>
+            <div class="flex items-center justify-between gap-2">
+              <span class="border border-ink/20 px-1.5 py-0.5 text-[9px] tracking-[0.16em] text-ink-soft">
+                {{ roleLabel(dish) }}
+              </span>
               <span class="shrink-0 text-[11px] tabnum text-ink-soft">¥{{ dish.price }}</span>
             </div>
+            <h3 class="mt-1 truncate font-serif-cn text-[18px]">{{ dish.name }}</h3>
             <p class="mt-1 text-[10px] tabnum text-ink-faint">
               {{ dish.flavor }} · {{ dish.kcal }} kcal · 约 {{ dish.min }} 分钟
             </p>

@@ -17,7 +17,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "chaoshan-beefpot",
@@ -37,7 +39,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "coconut-chicken",
@@ -56,7 +60,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "yunnan-mushroom",
@@ -76,7 +82,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "菌菇"
   },
   {
     "id": "mala-mix",
@@ -97,7 +105,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "crayfish",
@@ -117,7 +127,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "虾"
   },
   {
     "id": "bbq-skewers",
@@ -137,7 +149,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "羊"
   },
   {
     "id": "army-stew",
@@ -156,7 +170,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "suancai-fish",
@@ -175,7 +191,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼"
   },
   {
     "id": "maocai",
@@ -194,7 +212,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "korean-fried-chicken",
@@ -214,7 +234,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "iron-pot-goose",
@@ -233,7 +255,9 @@
     "line": "等它炖好的那一小时，谁也不许提工作。",
     "meals": [
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鹅"
   },
   {
     "id": "chuanchuan",
@@ -252,7 +276,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "mala-xiangguo",
@@ -271,7 +297,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "lamb-spine",
@@ -289,7 +317,9 @@
     "line": "啃骨头的时候，人是没有心思难过的。",
     "meals": [
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "羊"
   },
   {
     "id": "pork-tripe-chicken",
@@ -308,7 +338,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "self-heating-pot",
@@ -329,7 +361,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "wonton-red-oil",
@@ -349,7 +383,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "luosifen",
@@ -370,7 +407,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "螺",
+    "stapleType": "noodle"
   },
   {
     "id": "chongqing-noodles",
@@ -389,7 +429,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "noodle"
   },
   {
     "id": "jianbing",
@@ -409,7 +452,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蛋",
+    "stapleType": "bread"
   },
   {
     "id": "braised-platter",
@@ -429,7 +475,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "teppanyaki-squid",
@@ -448,7 +496,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱿鱼"
   },
   {
     "id": "pizza-12",
@@ -469,7 +519,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "乳制品",
+    "stapleType": "bread"
   },
   {
     "id": "chicken-bucket",
@@ -490,7 +543,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "double-burger",
@@ -510,7 +565,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛",
+    "stapleType": "bread"
   },
   {
     "id": "cheese-hotdog",
@@ -530,7 +588,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪",
+    "stapleType": "bread"
   },
   {
     "id": "crab-noodles",
@@ -549,7 +610,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蟹",
+    "stapleType": "noodle"
   },
   {
     "id": "soup-dumpling",
@@ -568,7 +632,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蟹",
+    "stapleType": "dumpling"
   },
   {
     "id": "shengjian",
@@ -588,7 +655,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "bun"
   },
   {
     "id": "guotie",
@@ -608,7 +678,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "beef-rice-noodle",
@@ -628,7 +701,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "rice"
   },
   {
     "id": "lamb-soup",
@@ -648,7 +724,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "羊",
+    "stapleType": "bread"
   },
   {
     "id": "congee-youtiao",
@@ -666,7 +745,10 @@
     "line": "给胃一个台阶，也给自己一个。",
     "meals": [
       "breakfast"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "porridge"
   },
   {
     "id": "wonton-soup",
@@ -686,7 +768,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "dumpling"
   },
   {
     "id": "tomato-beef-rice",
@@ -705,7 +790,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "rice"
   },
   {
     "id": "japanese-curry",
@@ -724,7 +812,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "rice"
   },
   {
     "id": "unagi",
@@ -743,7 +834,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鳗鱼",
+    "stapleType": "rice"
   },
   {
     "id": "tonkotsu",
@@ -763,7 +857,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "tempura-udon",
@@ -782,7 +879,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "虾",
+    "stapleType": "noodle"
   },
   {
     "id": "sushi-12",
@@ -801,7 +901,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼",
+    "stapleType": "rice"
   },
   {
     "id": "salmon-don",
@@ -820,7 +923,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "三文鱼",
+    "stapleType": "rice"
   },
   {
     "id": "tom-yum",
@@ -839,7 +945,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "虾"
   },
   {
     "id": "pho",
@@ -858,7 +966,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "noodle"
   },
   {
     "id": "hainanese-chicken",
@@ -877,7 +988,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "rice"
   },
   {
     "id": "clear-malatang",
@@ -898,7 +1012,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "oden",
@@ -919,7 +1035,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "鱼"
   },
   {
     "id": "tomato-pot",
@@ -939,7 +1057,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "clear-skewers",
@@ -959,7 +1079,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "yuanyang-pot",
@@ -980,7 +1102,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "sour-soup-beef",
@@ -1000,7 +1124,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "tomato-fish",
@@ -1020,7 +1146,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼"
   },
   {
     "id": "lotus-chicken-rice",
@@ -1039,7 +1167,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "rice"
   },
   {
     "id": "chicken-cold-noodles",
@@ -1058,7 +1189,10 @@
     "meals": [
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "noodle"
   },
   {
     "id": "mushroom-chicken-rice",
@@ -1077,7 +1211,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "rice"
   },
   {
     "id": "chazuke",
@@ -1097,7 +1234,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "rice"
   },
   {
     "id": "miso-onigiri",
@@ -1117,7 +1257,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "rice"
   },
   {
     "id": "soba",
@@ -1136,7 +1279,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "noodle"
   },
   {
     "id": "steamed-fish-rice",
@@ -1155,7 +1301,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鱼",
+    "stapleType": "rice"
   },
   {
     "id": "white-chicken",
@@ -1174,7 +1323,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "tomato-egg-noodles",
@@ -1194,7 +1345,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蛋",
+    "stapleType": "noodle"
   },
   {
     "id": "quinoa-chicken-salad",
@@ -1214,7 +1368,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡",
+    "stapleType": "grain"
   },
   {
     "id": "light-sandwich",
@@ -1234,7 +1391,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蛋",
+    "stapleType": "bread"
   },
   {
     "id": "greek-yogurt",
@@ -1253,7 +1413,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "乳制品"
   },
   {
     "id": "avocado-toast",
@@ -1273,7 +1435,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛油果",
+    "stapleType": "bread"
   },
   {
     "id": "shrimp-broccoli",
@@ -1292,7 +1457,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "虾"
   },
   {
     "id": "eggs-soymilk",
@@ -1310,7 +1477,9 @@
     "line": "这不是一顿饭，这是一份声明。",
     "meals": [
       "breakfast"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蛋"
   },
   {
     "id": "chicken-wrap",
@@ -1330,7 +1499,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡",
+    "stapleType": "bread"
   },
   {
     "id": "poke-bowl",
@@ -1349,7 +1521,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "三文鱼",
+    "stapleType": "grain"
   },
   {
     "id": "buddha-bowl",
@@ -1368,7 +1543,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蔬菜",
+    "stapleType": "grain"
   },
   {
     "id": "konjac-salad",
@@ -1388,7 +1566,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "kale-smoothie",
@@ -1407,7 +1587,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "drink",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "apple-water",
@@ -1426,7 +1608,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "水果"
   },
   {
     "id": "black-coffee",
@@ -1445,7 +1629,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "drink",
+    "mainIngredient": "咖啡"
   },
   {
     "id": "convenience-box",
@@ -1465,7 +1651,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "tofu-century-egg",
@@ -1485,7 +1673,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "cucumber-dip",
@@ -1505,7 +1695,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "oat-bowl",
@@ -1524,7 +1716,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "乳制品",
+    "stapleType": "grain"
   },
   {
     "id": "steamed-pumpkin",
@@ -1543,7 +1738,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蛋",
+    "stapleType": "grain"
   },
   {
     "id": "wholewheat-sandwich",
@@ -1563,7 +1761,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡",
+    "stapleType": "bread"
   },
   {
     "id": "grass-jelly",
@@ -1581,7 +1782,9 @@
     "line": "苦先来，甜靠回忆。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "草本"
   },
   {
     "id": "cold-soba-salad",
@@ -1600,7 +1803,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蔬菜",
+    "stapleType": "noodle"
   },
   {
     "id": "egg-white-omelette",
@@ -1619,7 +1825,9 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蛋"
   },
   {
     "id": "ya-xue-fen-si-tang",
@@ -1641,7 +1849,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸭",
+    "stapleType": "noodle"
   },
   {
     "id": "yan-shui-ya",
@@ -1662,7 +1873,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "jin-ling-kao-ya",
@@ -1682,7 +1895,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-ban-ya",
@@ -1701,7 +1916,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "pi-du-mian",
@@ -1722,7 +1939,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "da-rou-mian",
@@ -1742,7 +1962,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "xiao-zhu-mian",
@@ -1761,7 +1984,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "lao-lu-mian",
@@ -1780,7 +2006,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-xiao-long-tang-bao",
@@ -1799,7 +2028,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "niu-rou-guo-tie",
@@ -1819,7 +2051,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "dumpling"
   },
   {
     "id": "ya-you-su-shao-bing",
@@ -1839,7 +2074,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸭",
+    "stapleType": "bread"
   },
   {
     "id": "tang-yu-miao",
@@ -1859,7 +2097,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "芋头"
   },
   {
     "id": "chi-dou-yuan-xiao",
@@ -1878,7 +2118,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆沙"
   },
   {
     "id": "mei-hua-gao",
@@ -1897,7 +2139,9 @@
     "line": "一朵五块钱的梅花，开在冬天的街口。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆沙"
   },
   {
     "id": "zheng-fan-bao-you-tiao",
@@ -1916,7 +2160,10 @@
     "line": "糯米裹住油条，也裹住匆忙的早晨。",
     "meals": [
       "breakfast"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "rice"
   },
   {
     "id": "xian-dou-fu-nao",
@@ -1935,7 +2182,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "nan-jing-xiao-hun-tun",
@@ -1955,7 +2204,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "jin-ling-shi-jin-cai",
@@ -1975,7 +2227,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "gui-hua-tang-ou",
@@ -1996,7 +2250,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "藕"
   },
   {
     "id": "nan-jing-xun-yu",
@@ -2015,7 +2271,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼"
   },
   {
     "id": "nan-jing-xiang-du",
@@ -2035,7 +2293,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "zhuang-yuan-dou",
@@ -2054,7 +2314,9 @@
     "line": "一颗接一颗，把焦虑嚼成了豆子。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆"
   },
   {
     "id": "hui-lu-gan",
@@ -2074,7 +2336,9 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "nan-jing-zhu-gan-si",
@@ -2093,7 +2357,9 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "qing-dun-xie-fen-shi-zi-tou",
@@ -2113,7 +2379,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "nan-jing-tang-zhou-ou",
@@ -2131,7 +2399,9 @@
     "line": "藕断丝连，甜得理直气壮。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "藕"
   },
   {
     "id": "luo-bo-si-duan-zi",
@@ -2150,7 +2420,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "蔬菜"
   },
   {
     "id": "wu-xiang-cha-ye-dan",
@@ -2169,7 +2441,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "蛋"
   },
   {
     "id": "nan-jing-suan-mei-tang",
@@ -2188,7 +2462,9 @@
     "meals": [
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "drink",
+    "mainIngredient": "梅"
   },
   {
     "id": "zheng-er-gao",
@@ -2207,7 +2483,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "米"
   },
   {
     "id": "nan-jing-gan-ban-mian",
@@ -2226,7 +2504,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-niu-rou-fen-si",
@@ -2246,7 +2527,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-ya-si-jian",
@@ -2265,7 +2549,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "lu-ya-zhen",
@@ -2284,7 +2570,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-lao-ya-bao",
@@ -2304,7 +2592,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "鸭"
   },
   {
     "id": "hong-shao-shi-zi-tou",
@@ -2324,7 +2614,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "nan-jing-tang-cu-pai-gu",
@@ -2343,7 +2635,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "yan-du-xian",
@@ -2363,7 +2657,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "猪"
   },
   {
     "id": "nan-jing-jiang-ya",
@@ -2382,7 +2678,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-cong-you-bing",
@@ -2401,7 +2699,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "bread"
   },
   {
     "id": "ji-ming-tang-bao",
@@ -2420,7 +2721,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "gui-hua-gao",
@@ -2438,7 +2742,9 @@
     "line": "桂花落在糕上，像秋天给你盖的章。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "米"
   },
   {
     "id": "jiu-niang-yuan-xiao",
@@ -2457,7 +2763,9 @@
     "line": "一点酒意，把今晚的锋芒泡软。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "米"
   },
   {
     "id": "wu-mi-fan",
@@ -2476,7 +2784,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "rice"
   },
   {
     "id": "wan-dou-gao",
@@ -2494,7 +2805,9 @@
     "line": "一口豆香，回到没有网络的小时候。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆"
   },
   {
     "id": "lv-dou-gao",
@@ -2512,7 +2825,9 @@
     "line": "入口即化，化掉一点没说出口的火。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆"
   },
   {
     "id": "nan-jing-wu-xiang-niu-rou",
@@ -2532,7 +2847,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "shao-bing-jia-you-tiao",
@@ -2551,7 +2868,10 @@
     "line": "碳水夹碳水，是对抗世界的双保险。",
     "meals": [
       "breakfast"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "bread"
   },
   {
     "id": "nan-jing-yang-rou-tang",
@@ -2571,7 +2891,9 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "羊"
   },
   {
     "id": "lao-mu-ji-tang-mian",
@@ -2592,7 +2914,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "noodle"
   },
   {
     "id": "yang-chun-mian",
@@ -2611,7 +2936,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "noodle"
   },
   {
     "id": "xue-cai-rou-si-mian",
@@ -2631,7 +2959,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-da-chang-mian",
@@ -2650,7 +2981,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "xun-yu-mian",
@@ -2669,7 +3003,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鱼",
+    "stapleType": "noodle"
   },
   {
     "id": "su-shi-jin-mian",
@@ -2689,7 +3026,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蔬菜",
+    "stapleType": "noodle"
   },
   {
     "id": "shi-jin-dou-fu-lao",
@@ -2708,7 +3048,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "you-zha-chou-gan",
@@ -2727,7 +3069,9 @@
     "line": "闻着退三步，吃着往前冲。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "tang-chao-li-zi",
@@ -2746,7 +3090,9 @@
     "line": "捧在手里的热，是冬天发的工资。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "坚果"
   },
   {
     "id": "nan-jing-kao-fu",
@@ -2765,7 +3111,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "面筋"
   },
   {
     "id": "su-ji-mian",
@@ -2784,7 +3132,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "豆腐",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-liang-fen",
@@ -2803,7 +3154,9 @@
     "meals": [
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "淀粉"
   },
   {
     "id": "ya-you-ban-mian",
@@ -2823,7 +3176,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸭",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-niu-rou-tang-shao-bing",
@@ -2842,7 +3198,10 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛",
+    "stapleType": "bread"
   },
   {
     "id": "chi-dou-hu",
@@ -2861,7 +3220,9 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆沙"
   },
   {
     "id": "gui-hua-tang-yu-nai",
@@ -2879,7 +3240,9 @@
     "line": "芋艿软到心里，桂花香到过去。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "芋头"
   },
   {
     "id": "nan-jing-yan-shui-mao-dou",
@@ -2898,7 +3261,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆"
   },
   {
     "id": "nan-jing-ya-xue-wang",
@@ -2917,7 +3282,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-shi-zi-tou-mian",
@@ -2936,7 +3303,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "nan-jing-lao-lu-gan-si",
@@ -2955,7 +3325,9 @@
     "meals": [
       "breakfast",
       "lunch"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "nan-jing-dou-fu-guo",
@@ -2975,7 +3347,9 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "side",
+    "mainIngredient": "豆腐"
   },
   {
     "id": "nan-jing-zheng-jiao",
@@ -2995,7 +3369,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "dumpling"
   },
   {
     "id": "nan-jing-ya-jia-tang",
@@ -3016,7 +3393,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-su-cai-bao",
@@ -3035,7 +3414,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蔬菜",
+    "stapleType": "bun"
   },
   {
     "id": "nan-jing-ji-dan-han-bao",
@@ -3054,7 +3436,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蛋",
+    "stapleType": "bread"
   },
   {
     "id": "nan-jing-ya-xue-dou-fu-tang",
@@ -3074,7 +3459,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "soup",
+    "mainIngredient": "鸭"
   },
   {
     "id": "nan-jing-ya-you-shao-mai",
@@ -3093,7 +3480,10 @@
     "meals": [
       "breakfast",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "碳水",
+    "stapleType": "bun"
   },
   {
     "id": "xiang-xi-xiao-chao-rou",
@@ -3112,7 +3502,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "shui-zhu-niu-rou",
@@ -3131,7 +3523,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "la-zi-ji",
@@ -3151,7 +3545,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "duo-jiao-yu-tou",
@@ -3171,7 +3567,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼"
   },
   {
     "id": "gan-guo-niu-wa",
@@ -3190,7 +3588,9 @@
     "meals": [
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蛙"
   },
   {
     "id": "guang-shi-shao-la-shuang-pin",
@@ -3209,7 +3609,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "la-wei-bao-zai-fan",
@@ -3229,7 +3631,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "rice"
   },
   {
     "id": "gan-chao-niu-he",
@@ -3249,7 +3654,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "noodle"
   },
   {
     "id": "dong-po-rou",
@@ -3269,7 +3677,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "rice"
   },
   {
     "id": "long-jing-xia-ren",
@@ -3289,7 +3700,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "虾"
   },
   {
     "id": "xie-fen-dou-fu",
@@ -3308,7 +3721,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蟹"
   },
   {
     "id": "lan-zhou-niu-rou-mian",
@@ -3329,7 +3744,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "牛",
+    "stapleType": "noodle"
   },
   {
     "id": "rou-jia-mo",
@@ -3350,7 +3768,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪",
+    "stapleType": "bread"
   },
   {
     "id": "yang-rou-pao-mo",
@@ -3370,7 +3791,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "羊",
+    "stapleType": "bread"
   },
   {
     "id": "xin-jiang-da-pan-ji",
@@ -3390,7 +3814,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "han-shi-shi-guo-ban-fan",
@@ -3409,7 +3835,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "蛋",
+    "stapleType": "rice"
   },
   {
     "id": "ri-shi-zha-zhu-pai",
@@ -3428,7 +3857,10 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "rice"
   },
   {
     "id": "huang-men-ji-mi-fan",
@@ -3449,7 +3881,10 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "rice"
   },
   {
     "id": "sha-xian-ban-mian",
@@ -3469,7 +3904,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "猪",
+    "stapleType": "noodle"
   },
   {
     "id": "gui-zhou-suan-tang-yu",
@@ -3489,7 +3927,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鱼"
   },
   {
     "id": "dong-bei-suan-cai-bai-rou-guo",
@@ -3509,7 +3949,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "猪"
   },
   {
     "id": "ri-shi-shou-xi-guo",
@@ -3529,7 +3971,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "牛"
   },
   {
     "id": "su-shi-neng-liang-wan",
@@ -3550,7 +3994,10 @@
       "breakfast",
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "蔬菜",
+    "stapleType": "grain"
   },
   {
     "id": "ji-xiong-rou-sha-la",
@@ -3570,7 +4017,9 @@
       "lunch",
       "dinner",
       "snack"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "鸡"
   },
   {
     "id": "qi-pao-shui-jian-guo",
@@ -3589,7 +4038,9 @@
     "line": "气泡炸开，是意志力在鼓掌。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "drink",
+    "mainIngredient": "坚果"
   },
   {
     "id": "kao-san-wen-yu",
@@ -3609,7 +4060,9 @@
     "meals": [
       "lunch",
       "dinner"
-    ]
+    ],
+    "role": "main",
+    "mainIngredient": "三文鱼"
   },
   {
     "id": "zi-shu-ji-xiong-fan-tuan",
@@ -3629,7 +4082,10 @@
       "breakfast",
       "lunch",
       "snack"
-    ]
+    ],
+    "role": "staple",
+    "mainIngredient": "鸡",
+    "stapleType": "rice"
   },
   {
     "id": "bing-yao-ning-meng-cha",
@@ -3647,6 +4103,8 @@
     "line": "酸一下，人就醒了。",
     "meals": [
       "snack"
-    ]
+    ],
+    "role": "drink",
+    "mainIngredient": "柠檬"
   }
 ]

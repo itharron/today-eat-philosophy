@@ -89,6 +89,7 @@ function openPersona() {
 
 function handleClear() {
   history.value = clearHistory()
+  result.value = null
 }
 </script>
 
