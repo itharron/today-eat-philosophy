@@ -256,3 +256,37 @@ export const RELAX_NOTICES = {
   all: '候选较少，已放宽范围：可能包含近期吃过或已否掉的菜。',
   exhausted: '当前预算和餐次下已搭配不出新的组合，再换仍是这一套：可以调高预算或换个餐次。'
 }
+
+/* ——— 连续诊断：3 / 7 / 30 天各有一个称号 ——— */
+export const STREAK_TITLES = {
+  3: { name: '三日诊者', line: '连续三天。规律刚刚显形，还不算病。' },
+  7: { name: '一周信徒', line: '整整七天。你已经是本诊所的固定病号了。' },
+  30: { name: '月度病号', line: '三十天。我们在门口给你留了把椅子。' }
+}
+
+export const STREAK_LINES = {
+  empty: '还没有连续记录。今天诊断一次，连击从 1 开始。',
+  pending: '今天还没诊断。补上今天，连击才不算断。',
+  alive: '连续记录说明你还没放弃观察自己。',
+  broken: '连击断了。补诊一天，还能接上；补诊的机会只有一次。'
+}
+
+/* ——— 周报结语：按近七日平均指数分档 ——— */
+export const WEEKLY_VERDICTS = [
+  { max: 20, text: '这七天你基本没被生活伤到，是难得的顺风期。别把顺风当成理所当然。' },
+  { max: 45, text: '七天里情绪有小幅波动，整体仍在可控范围。保持观察即可。' },
+  { max: 72, text: '这一周你被辜负的次数偏多，食物承担了过多的情绪工作。' },
+  { max: 100, text: '这周你几乎天天在补偿自己。诊断书的建议是：先睡一觉，再谈别的。' }
+]
+
+export function weeklyVerdict(avgIndex) {
+  if (avgIndex === null) return '近七天没有诊断记录。周报暂时是一片空白，这本身也是一种症状。'
+  return (WEEKLY_VERDICTS.find((v) => avgIndex <= v.max) || WEEKLY_VERDICTS[3]).text
+}
+
+/* ——— 日历 ——— */
+export const CALENDAR_NOTES = [
+  '颜色越深，那天被生活摩擦得越厉害。',
+  '点开任意一天，可以回看那天的处方。',
+  '空白的格子不是没吃，只是那天没来诊所。'
+]

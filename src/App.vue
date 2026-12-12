@@ -5,14 +5,21 @@ import QuizScreen from './components/QuizScreen.vue'
 import AnalyzingScreen from './components/AnalyzingScreen.vue'
 import ResultScreen from './components/ResultScreen.vue'
 import PersonaScreen from './components/PersonaScreen.vue'
+import CalendarScreen from './components/CalendarScreen.vue'
+import WeeklyScreen from './components/WeeklyScreen.vue'
 import { buildResult, rerollResult } from './lib/engine'
 import { computePersona } from './lib/persona'
+import { computeStreak } from './lib/streak'
+import { dayKey } from './lib/day'
 import { detectMeal, describeMeal, MEALS } from './lib/meal'
 import {
+  addMakeup,
   addRecord,
   addRejected,
   clearHistory,
+  clearMakeup,
   loadHistory,
+  loadMakeup,
   loadRejected,
   recentDishIds
 } from './lib/storage'
@@ -20,10 +27,12 @@ import {
 const screen = ref('home')
 const history = ref([])
 const rejected = ref([])
+const makeups = ref([])
 const seenIds = ref([])
 const result = ref(null)
 const quizKey = ref(0)
 const personaInfo = computed(() => computePersona(history.value))
+const streakInfo = computed(() => computeStreak(history.value, { makeups: makeups.value }))
 
 const now = ref(new Date())
 const mealOverride = ref(null)
@@ -36,6 +45,7 @@ let clockTimer = 0
 onMounted(() => {
   history.value = loadHistory()
   rejected.value = loadRejected()
+  makeups.value = loadMakeup()
   clockTimer = window.setInterval(() => (now.value = new Date()), 60 * 1000)
 })
 
@@ -71,6 +81,7 @@ function handleAnalyzed() {
   const record = {
     id: r.report.number,
     ts: r.createdAt,
+    day: dayKey(new Date(r.createdAt)),
     x: r.profile.x,
     index: r.profile.index,
     band: r.profile.band,
@@ -126,8 +137,21 @@ function openPersona() {
   screen.value = 'persona'
 }
 
+function openCalendar() {
+  screen.value = 'calendar'
+}
+
+function openWeekly() {
+  screen.value = 'weekly'
+}
+
+function handleMakeup(day) {
+  makeups.value = addMakeup(day)
+}
+
 function handleClear() {
   history.value = clearHistory()
+  makeups.value = clearMakeup()
   result.value = null
 }
 </script>
@@ -145,8 +169,11 @@ function handleClear() {
           :meal-info="mealInfo"
           :is-auto="isMealAuto"
           :meals="MEALS"
+          :streak-days="streakInfo.days"
           @start="restart"
           @open-persona="openPersona"
+          @open-calendar="openCalendar"
+          @open-weekly="openWeekly"
           @set-meal="setMeal"
           @reset-meal="resetMeal"
         />
@@ -177,6 +204,18 @@ function handleClear() {
           @start="restart"
           @clear="handleClear"
         />
+
+        <CalendarScreen
+          v-else-if="screen === 'calendar'"
+          key="calendar"
+          :history="history"
+          :makeups="makeups"
+          @back="screen = 'home'"
+          @start="restart"
+          @makeup="handleMakeup"
+        />
+
+        <WeeklyScreen v-else-if="screen === 'weekly'" key="weekly" :history="history" @back="screen = 'home'" @start="restart" />
       </Transition>
     </div>
   </div>

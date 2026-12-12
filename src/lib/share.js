@@ -116,22 +116,7 @@ export function renderShareCanvas(result, persona) {
   const pad = 52
   const innerW = W - pad * 2
 
-  // 纸张底色
-  ctx.fillStyle = COLORS.paper
-  ctx.fillRect(0, 0, W, H)
-  ctx.strokeStyle = 'rgba(27,25,23,0.14)'
-  ctx.lineWidth = 1
-  for (let y = 0; y < H; y += 34) {
-    ctx.beginPath()
-    ctx.moveTo(0, y)
-    ctx.lineTo(W, y)
-    ctx.stroke()
-  }
-  ctx.strokeStyle = COLORS.ink
-  ctx.lineWidth = 3
-  ctx.strokeRect(22, 22, W - 44, H - 44)
-  ctx.lineWidth = 1
-  ctx.strokeRect(30, 30, W - 60, H - 60)
+  paintPaper(ctx, W, H)
 
   // 页眉
   ctx.fillStyle = COLORS.soft
@@ -307,8 +292,37 @@ export function renderShareCanvas(result, persona) {
   ctx.fillText('今天吃什么哲学 · 饮食情绪诊断', pad, footY + 28)
 
   // 印章
+  stamp(ctx, W - 128, footY - 22)
+
+  return canvas
+}
+
+export function downloadShareImage(result, persona) {
+  return saveCanvas(renderShareCanvas(result, persona), `诊断书-${result.report.number}.png`)
+}
+
+/** 纸面底纹与双层边框，周报 / 一桌人共用 */
+function paintPaper(ctx, W, H) {
+  ctx.fillStyle = COLORS.paper
+  ctx.fillRect(0, 0, W, H)
+  ctx.strokeStyle = 'rgba(27,25,23,0.14)'
+  ctx.lineWidth = 1
+  for (let y = 0; y < H; y += 34) {
+    ctx.beginPath()
+    ctx.moveTo(0, y)
+    ctx.lineTo(W, y)
+    ctx.stroke()
+  }
+  ctx.strokeStyle = COLORS.ink
+  ctx.lineWidth = 3
+  ctx.strokeRect(22, 22, W - 44, H - 44)
+  ctx.lineWidth = 1
+  ctx.strokeRect(30, 30, W - 60, H - 60)
+}
+
+function stamp(ctx, x, y) {
   ctx.save()
-  ctx.translate(W - 128, footY - 22)
+  ctx.translate(x, y)
   ctx.rotate(-0.16)
   ctx.strokeStyle = COLORS.chili
   ctx.lineWidth = 3
@@ -322,19 +336,17 @@ export function renderShareCanvas(result, persona) {
   ctx.font = `400 13px ${SANS}`
   ctx.fillText('不能当饭吃', 0, 24)
   ctx.restore()
-
-  return canvas
+  ctx.textAlign = 'left'
 }
 
-export function downloadShareImage(result, persona) {
-  const canvas = renderShareCanvas(result, persona)
+function saveCanvas(canvas, filename) {
   return new Promise((resolve) => {
     canvas.toBlob((blob) => {
       if (!blob) return resolve(false)
       const url = URL.createObjectURL(blob)
       const a = document.createElement('a')
       a.href = url
-      a.download = `诊断书-${result.report.number}.png`
+      a.download = filename
       document.body.appendChild(a)
       a.click()
       document.body.removeChild(a)
@@ -342,4 +354,177 @@ export function downloadShareImage(result, persona) {
       resolve(true)
     }, 'image/png')
   })
+}
+
+/** 近七日周报分享图 */
+export function renderWeeklyCanvas(weekly) {
+  const W = 750
+  const H = 1320
+  const canvas = document.createElement('canvas')
+  const scale = 2
+  canvas.width = W * scale
+  canvas.height = H * scale
+  const ctx = canvas.getContext('2d')
+  ctx.scale(scale, scale)
+
+  const pad = 52
+  const innerW = W - pad * 2
+
+  paintPaper(ctx, W, H)
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 22px ${SANS}`
+  ctx.fillText('WEEKLY DIET REPORT ／ 近七日', pad, 96)
+
+  ctx.fillStyle = COLORS.ink
+  ctx.font = `600 62px ${SERIF}`
+  ctx.fillText('周报', pad, 176)
+
+  ctx.textAlign = 'right'
+  ctx.font = `400 21px ${SANS}`
+  ctx.fillStyle = COLORS.soft
+  ctx.fillText(weekly.label, W - pad, 140)
+  ctx.fillText(`${weekly.count} 次诊断 · ${weekly.activeDays} 天`, W - pad, 170)
+  ctx.textAlign = 'left'
+
+  ctx.strokeStyle = COLORS.ink
+  ctx.lineWidth = 2
+  ctx.beginPath()
+  ctx.moveTo(pad, 210)
+  ctx.lineTo(W - pad, 210)
+  ctx.stroke()
+
+  const stat = (x, y, label, value, color) => {
+    ctx.fillStyle = COLORS.soft
+    ctx.font = `400 20px ${SANS}`
+    ctx.fillText(label, x, y)
+    ctx.fillStyle = color || COLORS.ink
+    ctx.font = `700 54px ${SERIF}`
+    ctx.fillText(value, x, y + 64)
+  }
+
+  const half = innerW / 2
+  stat(pad, 262, '平均被辜负指数', weekly.avgIndex === null ? '—' : String(weekly.avgIndex), COLORS.chili)
+  stat(pad + half, 262, '放纵率', weekly.indulgenceRate === null ? '—' : `${weekly.indulgenceRate}%`)
+  stat(pad, 382, '平均客单价', weekly.avgPrice === null ? '—' : `¥${weekly.avgPrice}`)
+  stat(
+    pad + half,
+    382,
+    '最高的一天',
+    weekly.peak ? weekly.peak.day.slice(5).replace('-', '.') : '—',
+    COLORS.brass
+  )
+
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(pad, 474)
+  ctx.lineTo(W - pad, 474)
+  ctx.stroke()
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 22px ${SANS}`
+  ctx.fillText('逐 日 指 数', pad, 516)
+
+  const barX = pad + 118
+  const barW = W - pad - 58 - barX
+  const maxValue = Math.max(60, ...weekly.days.map((d) => (d.index === null ? 0 : d.index)))
+  weekly.days.forEach((day, i) => {
+    const y = 566 + i * 44
+    ctx.fillStyle = COLORS.soft
+    ctx.font = `400 19px ${SANS}`
+    ctx.fillText(day.day.slice(5).replace('-', '.'), pad, y + 13)
+    ctx.fillStyle = 'rgba(27,25,23,0.45)'
+    ctx.fillText(`周${day.weekday}`, pad + 66, y + 13)
+
+    ctx.fillStyle = 'rgba(27,25,23,0.08)'
+    roundRect(ctx, barX, y, barW, 14, 7)
+    ctx.fill()
+
+    if (day.index !== null) {
+      ctx.fillStyle = 'rgba(178,58,44,0.72)'
+      roundRect(ctx, barX, y, Math.max(10, (day.index / maxValue) * barW), 14, 7)
+      ctx.fill()
+    }
+
+    ctx.fillStyle = COLORS.ink
+    ctx.font = `400 19px ${SANS}`
+    ctx.textAlign = 'right'
+    ctx.fillText(day.index === null ? '—' : String(day.index), W - pad, y + 13)
+    ctx.textAlign = 'left'
+  })
+
+  const barsBottom = 566 + 6 * 44 + 30
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.beginPath()
+  ctx.moveTo(pad, barsBottom + 24)
+  ctx.lineTo(W - pad, barsBottom + 24)
+  ctx.stroke()
+
+  let y = barsBottom + 68
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 21px ${SANS}`
+  ctx.fillText('人 格 漂 移', pad, y)
+
+  y += 44
+  ctx.fillStyle = COLORS.brass
+  ctx.font = `600 34px ${SERIF}`
+  const driftTag = weekly.persona.drifted ? '（已漂移）' : weekly.persona.comparable ? '（稳定）' : ''
+  ctx.fillText(`${weekly.persona.recent.name}${driftTag}`, pad, y)
+
+  y += 34
+  ctx.fillStyle = COLORS.ink
+  ctx.font = `400 22px ${SERIF}`
+  const driftText = weekly.persona.comparable
+    ? weekly.persona.drifted
+      ? `七天前是「${weekly.persona.older.name}」，现在是「${weekly.persona.recent.name}」。人格没崩，只是换了方向。`
+      : `和七天前一样，仍是「${weekly.persona.recent.name}」。这不是情绪，是习惯。`
+    : '样本不足 3 次，暂时无法判断人格是否漂移。'
+  wrapLines(ctx, driftText, innerW)
+    .slice(0, 2)
+    .forEach((line, i) => ctx.fillText(line, pad, y + i * 32))
+
+  y += 2 * 32 + 26
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.beginPath()
+  ctx.moveTo(pad, y)
+  ctx.lineTo(W - pad, y)
+  ctx.stroke()
+
+  y += 38
+  ctx.fillStyle = COLORS.ink
+  ctx.font = `400 24px ${SERIF}`
+  const verdictLines = wrapLines(ctx, weeklyVerdictText(weekly), innerW).slice(0, 2)
+  verdictLines.forEach((line, i) => ctx.fillText(line, pad, y + i * 34))
+
+  const footY = H - 92
+  ctx.strokeStyle = 'rgba(27,25,23,0.2)'
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(pad, footY - 40)
+  ctx.lineTo(W - pad, footY - 40)
+  ctx.stroke()
+
+  ctx.fillStyle = COLORS.soft
+  ctx.font = `400 21px ${SANS}`
+  ctx.fillText('今天吃什么哲学 · 近七日饮食报告', pad, footY)
+  ctx.fillText(weekly.label, pad, footY + 28)
+
+  stamp(ctx, W - 128, footY - 22)
+
+  return canvas
+}
+
+/** 独立引入，避免 share.js 与 copy.js 之间出现循环依赖 */
+function weeklyVerdictText(weekly) {
+  const avg = weekly.avgIndex
+  if (avg === null) return '近七天没有诊断记录。空白本身也是一种症状。'
+  if (avg <= 20) return '这七天你基本没被生活伤到，是难得的顺风期。'
+  if (avg <= 45) return '情绪有小幅波动，整体仍在可控范围。保持观察即可。'
+  if (avg <= 72) return '被辜负的次数偏多，食物承担了过多的情绪工作。'
+  return '这周你几乎天天在补偿自己。先睡一觉，再谈别的。'
+}
+
+export function downloadWeeklyImage(weekly) {
+  return saveCanvas(renderWeeklyCanvas(weekly), `周报-${weekly.from}-${weekly.to}.png`)
 }

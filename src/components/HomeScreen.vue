@@ -8,10 +8,11 @@ const props = defineProps({
   meal: { type: String, default: 'lunch' },
   mealInfo: { type: Object, required: true },
   isAuto: { type: Boolean, default: true },
-  meals: { type: Array, default: () => [] }
+  meals: { type: Array, default: () => [] },
+  streakDays: { type: Number, default: 0 }
 })
 
-defineEmits(['start', 'open-persona', 'set-meal', 'reset-meal'])
+defineEmits(['start', 'open-persona', 'open-calendar', 'open-weekly', 'set-meal', 'reset-meal'])
 
 const personaLabel = computed(() =>
   props.count >= 3 ? `${props.persona.name}` : '尚未确诊'
@@ -102,6 +103,27 @@ const personaLabel = computed(() =>
         <span class="font-serif-cn text-[19px] tracking-wide">开始诊断</span>
         <span class="text-[13px] tracking-[0.2em] opacity-70 transition group-hover:translate-x-1">→</span>
       </button>
+
+      <div class="mt-3 grid grid-cols-2 gap-1.5">
+        <button
+          type="button"
+          class="border border-ink/20 px-3 py-2.5 text-left active:bg-ink/5"
+          @click="$emit('open-calendar')"
+        >
+          <span class="block text-[9px] tracking-[0.18em] text-ink-faint">被辜负日历</span>
+          <span class="mt-0.5 block font-serif-cn text-[15px]">
+            连续 {{ streakDays }} 天
+          </span>
+        </button>
+        <button
+          type="button"
+          class="border border-ink/20 px-3 py-2.5 text-left active:bg-ink/5"
+          @click="$emit('open-weekly')"
+        >
+          <span class="block text-[9px] tracking-[0.18em] text-ink-faint">近七日周报</span>
+          <span class="mt-0.5 block font-serif-cn text-[15px]">这一周的账</span>
+        </button>
+      </div>
 
       <button
         type="button"

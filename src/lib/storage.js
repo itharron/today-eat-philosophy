@@ -1,5 +1,6 @@
 const KEY = 'teph.history.v1'
 const REJECT_KEY = 'teph.rejected.v1'
+const MAKEUP_KEY = 'teph.makeup.v1'
 const MAX_RECORDS = 60
 const MAX_REJECTED = 120
 export const HISTORY_WINDOW = 10
@@ -79,6 +80,41 @@ export function addRejected(id) {
 export function clearRejected() {
   try {
     localStorage.removeItem(REJECT_KEY)
+  } catch {
+    /* 忽略 */
+  }
+  return []
+}
+
+/** 补诊状态：记录被补上的日期键，最多一次 */
+export function loadMakeup() {
+  try {
+    const parsed = JSON.parse(localStorage.getItem(MAKEUP_KEY) || '[]')
+    return Array.isArray(parsed) ? parsed.filter((day) => typeof day === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+export function saveMakeup(list) {
+  try {
+    localStorage.setItem(MAKEUP_KEY, JSON.stringify(list.slice(0, 1)))
+  } catch {
+    /* 忽略 */
+  }
+}
+
+export function addMakeup(day) {
+  const list = loadMakeup()
+  if (!day || list.includes(day)) return list
+  const next = [day, ...list].slice(0, 1)
+  saveMakeup(next)
+  return next
+}
+
+export function clearMakeup() {
+  try {
+    localStorage.removeItem(MAKEUP_KEY)
   } catch {
     /* 忽略 */
   }
